@@ -14,9 +14,13 @@ import { HighlightsVault } from './components/HighlightsVault';
 import { AiMatchInsightsModal } from './components/AiMatchInsightsModal';
 import { StreamHubSelector } from './components/StreamHubSelector';
 import { SafeImage } from './components/SafeImage';
+import { UserBadgesModal } from './components/UserBadgesModal';
+import { BadgeUnlockedToast } from './components/BadgeUnlockedToast';
+import { useAuth } from './context/AuthContext';
 import { Radio, Flame, Sparkles, Trophy, Tv, LayoutDashboard, Share2, AlertCircle } from 'lucide-react';
 
 export default function App() {
+  const { latestUnlockedBadge, clearUnlockedModal, notifyInsightOpened } = useAuth();
   const [activeSport, setActiveSport] = useState<SportType>('cricket');
   const [currentMatch, setCurrentMatch] = useState<MatchDetails>(MOCK_IPL_MATCH);
   const [standings, setStandings] = useState<StandingItem[]>(MOCK_IPL_STANDINGS);
@@ -24,7 +28,13 @@ export default function App() {
   const [cheerCount, setCheerCount] = useState(128450);
   const [activeStreamIndex, setActiveStreamIndex] = useState(0);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
+  const [isBadgesModalOpen, setIsBadgesModalOpen] = useState(false);
   const [activeCenterView, setActiveCenterView] = useState<'stream' | 'pitch' | 'stats'>('stream');
+
+  const handleOpenAiInsights = () => {
+    setIsAiModalOpen(true);
+    notifyInsightOpened();
+  };
 
   const handleSelectMatch = (matchId: string) => {
     const found = ALL_LIVE_MATCHES.find((m) => m.id === matchId);
@@ -63,7 +73,8 @@ export default function App() {
       <Navbar
         activeSport={activeSport}
         onSelectSport={handleSelectSport}
-        onOpenAiInsights={() => setIsAiModalOpen(true)}
+        onOpenAiInsights={handleOpenAiInsights}
+        onOpenBadges={() => setIsBadgesModalOpen(true)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
       />
@@ -230,6 +241,18 @@ export default function App() {
         isOpen={isAiModalOpen}
         onClose={() => setIsAiModalOpen(false)}
         match={currentMatch}
+      />
+
+      {/* Fan Achievements & Badges Modal */}
+      <UserBadgesModal
+        isOpen={isBadgesModalOpen}
+        onClose={() => setIsBadgesModalOpen(false)}
+      />
+
+      {/* Real-time Badge Unlock Celebration Toast */}
+      <BadgeUnlockedToast
+        badge={latestUnlockedBadge}
+        onClose={clearUnlockedModal}
       />
 
       {/* Footer */}

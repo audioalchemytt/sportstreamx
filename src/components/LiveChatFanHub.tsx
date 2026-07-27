@@ -10,7 +10,7 @@ interface LiveChatFanHubProps {
 }
 
 export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
-  const { user, signInWithGoogle } = useAuth();
+  const { user, userStats, earnedBadges, signInWithGoogle, notifyChatMessageSent } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>(MOCK_INITIAL_CHAT);
   const [inputText, setInputText] = useState('');
   const [selectedTeam, setSelectedTeam] = useState<'CSK' | 'MI'>('CSK');
@@ -21,6 +21,10 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
     e.preventDefault();
     if (!inputText.trim()) return;
 
+    // Get highest tier badge
+    const primaryBadge = earnedBadges.length > 0 ? earnedBadges[earnedBadges.length - 1] : null;
+    const badgeTag = primaryBadge ? `${primaryBadge.icon} ${primaryBadge.title}` : user ? '🔰 ROOKIE' : 'FAN';
+
     const newMsg: ChatMessage = {
       id: `user-${Date.now()}`,
       user: user ? user.displayName || user.email?.split('@')[0] || 'Gmail Fan' : 'Guest Fan',
@@ -28,11 +32,15 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
       message: inputText.trim(),
       time: 'Just now',
       teamSupport: selectedTeam,
-      badge: user ? 'GMAIL VERIFIED' : 'FAN'
+      badge: badgeTag
     };
 
     setMessages((prev) => [newMsg, ...prev]);
     setInputText('');
+
+    if (user) {
+      notifyChatMessageSent();
+    }
   };
 
   const handleVote = (team: 'CSK' | 'MI') => {

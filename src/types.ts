@@ -120,6 +120,25 @@ export interface HighlightClip {
   category: string;
 }
 
+export interface Badge {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  tier: 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Special';
+  unlockedAt?: string;
+  progress?: number;
+  maxProgress?: number;
+}
+
+export interface UserStats {
+  messageCount: number;
+  matchesWatched: number;
+  insightsOpened: number;
+  reactionsCount: number;
+  earnedBadges: string[];
+}
+
 export interface ChatMessage {
   id: string;
   user: string;
@@ -127,5 +146,6 @@ export interface ChatMessage {
   message: string;
   time: string;
   badge?: string;
+  badges?: string[];
   teamSupport?: string;
 }

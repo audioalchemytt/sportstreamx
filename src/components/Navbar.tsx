@@ -17,7 +17,8 @@ import {
   X,
   LogOut,
   User as UserIcon,
-  Mail
+  Mail,
+  Award
 } from 'lucide-react';
 import { SportType } from '../types';
 import { SafeImage } from './SafeImage';
@@ -27,6 +28,7 @@ interface NavbarProps {
   activeSport: SportType;
   onSelectSport: (sport: SportType) => void;
   onOpenAiInsights: () => void;
+  onOpenBadges?: () => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
 }
@@ -35,10 +37,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   activeSport,
   onSelectSport,
   onOpenAiInsights,
+  onOpenBadges,
   searchQuery,
   setSearchQuery,
 }) => {
-  const { user, signInWithGoogle, logout } = useAuth();
+  const { user, earnedBadges, signInWithGoogle, logout } = useAuth();
   const [isMuted, setIsMuted] = useState(false);
   const [quality, setQuality] = useState('4K HDR');
   const [showQualityMenu, setShowQualityMenu] = useState(false);
@@ -134,13 +137,28 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Action Controls Right */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           
+          {/* Fan Badges Button */}
+          <button
+            onClick={onOpenBadges}
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-[#FACC15]/15 to-[#D97706]/15 border border-[#FACC15]/40 hover:border-[#FACC15] text-xs font-semibold text-[#FACC15] transition-all cursor-pointer hover:shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+            title="View Fan Badges & Achievements"
+          >
+            <Award className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
+            <span className="hidden sm:inline">Badges</span>
+            {earnedBadges.length > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-[#FACC15] text-black text-[10px] font-black">
+                {earnedBadges.length}
+              </span>
+            )}
+          </button>
+
           {/* AI Match Tactical Assistant Button */}
           <button
             onClick={onOpenAiInsights}
             className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-[#3B82F6]/20 to-[#8B5CF6]/20 border border-[#3B82F6]/40 hover:border-[#3B82F6] text-xs font-semibold text-[#93C5FD] transition-all cursor-pointer hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#60A5FA] animate-spin-slow shrink-0" />
-            <span className="hidden sm:inline">AI Match Insights</span>
+            <span className="hidden sm:inline">AI Insights</span>
           </button>
 
           {/* Stream Quality Selector */}
@@ -227,6 +245,20 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </span>
                     </div>
                   </div>
+
+                  <button
+                    onClick={() => {
+                      if (onOpenBadges) onOpenBadges();
+                      setShowUserMenu(false);
+                    }}
+                    className="w-full flex items-center justify-between py-2 px-3 mb-2 bg-[#161C28] hover:bg-[#20293C] text-[#FACC15] text-xs font-bold rounded-xl border border-[#2A354A] transition-all cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Award className="w-4 h-4 text-[#FACC15]" />
+                      <span>My Badges ({earnedBadges.length})</span>
+                    </div>
+                    <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-[#94A3B8]" />
+                  </button>
 
                   <button
                     onClick={() => {

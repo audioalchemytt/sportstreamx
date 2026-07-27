@@ -2,35 +2,64 @@
   "entities": {
     "User": {
       "title": "User Profile",
-      "description": "Registered SportStream X user profile",
+      "description": "Registered SportStream X user profile and engagement badges",
       "type": "object",
       "properties": {
         "uid": { "type": "string" },
         "email": { "type": "string" },
         "displayName": { "type": "string" },
-        "createdAt": { "type": "string" }
+        "photoURL": { "type": "string" },
+        "messageCount": { "type": "number" },
+        "matchesWatched": { "type": "number" },
+        "earnedBadges": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "createdAt": { "type": "string" },
+        "lastActive": { "type": "string" }
       },
       "required": ["uid", "email"]
     },
-    "UserPreference": {
-      "title": "User Preference",
-      "description": "User sport preferences and settings",
+    "UserBadge": {
+      "title": "User Badge Achievement",
+      "description": "Achievement badges unlocked by users",
       "type": "object",
       "properties": {
-        "favoriteSport": { "type": "string" },
-        "notificationsEnabled": { "type": "boolean" },
-        "updatedAt": { "type": "string" }
+        "badgeId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "tier": { "type": "string" },
+        "unlockedAt": { "type": "string" }
+      }
+    },
+    "ChatMessage": {
+      "title": "Live Chat Message",
+      "description": "Real-time fan chat message in stream hub",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userAvatar": { "type": "string" },
+        "message": { "type": "string" },
+        "teamSupport": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "userBadges": { "type": "array", "items": { "type": "string" } }
       }
     }
   },
   "firestore": {
     "/users/{userId}": {
       "schema": "User",
-      "description": "User profile records"
+      "description": "User profile records with stats and unlocked badges"
     },
-    "/users/{userId}/preferences/{prefId}": {
-      "schema": "UserPreference",
-      "description": "User specific preferences subcollection"
+    "/users/{userId}/badges/{badgeId}": {
+      "schema": "UserBadge",
+      "description": "Individual unlocked badge records"
+    },
+    "/chatMessages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Public live match chat messages"
     }
   }
 }
