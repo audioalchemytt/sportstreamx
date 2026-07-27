@@ -19,6 +19,7 @@ import { BadgeUnlockedToast } from './components/BadgeUnlockedToast';
 import { SubscribePremiumModal } from './components/SubscribePremiumModal';
 import { SubscribePremiumBanner } from './components/SubscribePremiumBanner';
 import { ShareMatchModal } from './components/ShareMatchModal';
+import { GmailLoginModal } from './components/GmailLoginModal';
 import { useAuth } from './context/AuthContext';
 import { Radio, Flame, Sparkles, Trophy, Tv, LayoutDashboard, Share2, AlertCircle } from 'lucide-react';
 
@@ -34,6 +35,7 @@ export default function App() {
   const [isBadgesModalOpen, setIsBadgesModalOpen] = useState(false);
   const [isSubscribeModalOpen, setIsSubscribeModalOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [isGmailModalOpen, setIsGmailModalOpen] = useState(false);
   const [activeCenterView, setActiveCenterView] = useState<'stream' | 'pitch' | 'stats'>('stream');
 
   // Check URL search parameters for shared match ID on load
@@ -92,6 +94,7 @@ export default function App() {
         onOpenAiInsights={handleOpenAiInsights}
         onOpenBadges={() => setIsBadgesModalOpen(true)}
         onOpenSubscribe={() => setIsSubscribeModalOpen(true)}
+        onOpenGmailModal={() => setIsGmailModalOpen(true)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
       />
@@ -292,6 +295,12 @@ export default function App() {
         isOpen={isShareModalOpen}
         onClose={() => setIsShareModalOpen(false)}
         match={currentMatch}
+      />
+
+      {/* Gmail Account Modal */}
+      <GmailLoginModal
+        isOpen={isGmailModalOpen}
+        onClose={() => setIsGmailModalOpen(false)}
       />
 
       {/* Real-time Badge Unlock Celebration Toast */}

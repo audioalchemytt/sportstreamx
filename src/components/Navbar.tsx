@@ -31,6 +31,7 @@ interface NavbarProps {
   onOpenAiInsights: () => void;
   onOpenBadges?: () => void;
   onOpenSubscribe?: () => void;
+  onOpenGmailModal?: () => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
 }
@@ -41,6 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAiInsights,
   onOpenBadges,
   onOpenSubscribe,
+  onOpenGmailModal,
   searchQuery,
   setSearchQuery,
 }) => {
@@ -310,7 +312,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           ) : (
             <button
-              onClick={() => signInWithGoogle()}
+              onClick={() => {
+                if (onOpenGmailModal) {
+                  onOpenGmailModal();
+                } else {
+                  signInWithGoogle();
+                }
+              }}
               className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#EA4335] via-[#FBBC05] to-[#34A853] p-[1.5px] hover:shadow-[0_0_15px_rgba(234,67,53,0.4)] transition-all cursor-pointer group shrink-0"
               title="Sign in with Gmail / Google Account"
             >
