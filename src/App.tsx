@@ -169,17 +169,17 @@ export default function App() {
               onClick={() => setActiveCenterView('stream')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeCenterView === 'stream'
-                  ? 'bg-[#EAB308] text-black shadow'
+                  ? 'bg-[#EAB308] text-black shadow font-extrabold'
                   : 'bg-[#1A2234] border border-[#2A354A] text-[#94A3B8] hover:text-white'
               }`}
             >
-              📹 Video Stream
+              📹 Video Feed
             </button>
             <button
               onClick={() => setActiveCenterView('pitch')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeCenterView === 'pitch'
-                  ? 'bg-[#EAB308] text-black shadow'
+                  ? 'bg-[#EAB308] text-black shadow font-extrabold'
                   : 'bg-[#1A2234] border border-[#2A354A] text-[#94A3B8] hover:text-white'
               }`}
             >
@@ -189,11 +189,11 @@ export default function App() {
               onClick={() => setActiveCenterView('stats')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeCenterView === 'stats'
-                  ? 'bg-[#EAB308] text-black shadow'
-                  : 'bg-[#1A2234] border border-[#2A354A] text-[#94A3B8] hover:text-white'
+                  ? 'bg-[#10B981] text-black shadow font-black border border-[#10B981]'
+                  : 'bg-[#10B981]/20 border border-[#10B981]/50 text-[#34D399] hover:bg-[#10B981] hover:text-black'
               }`}
             >
-              📊 Live Win %
+              📊 High-Density Match Stats
             </button>
           </div>
         </div>

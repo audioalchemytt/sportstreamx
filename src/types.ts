@@ -48,6 +48,78 @@ export interface WinProbabilityPoint {
   eventLabel?: string;
 }
 
+export interface ScorecardBattingItem {
+  id: string;
+  name: string;
+  status: string; // e.g. "b Bumrah", "c Rohit b Chahar", "not out"
+  runs: number;
+  balls: number;
+  fours: number;
+  sixes: number;
+  strikeRate: number;
+  isCurrent?: boolean;
+}
+
+export interface ScorecardBowlingItem {
+  id: string;
+  name: string;
+  overs: string;
+  maidens: number;
+  runs: number;
+  wickets: number;
+  economy: number;
+  isCurrent?: boolean;
+}
+
+export interface OverProgressionPoint {
+  over: number;
+  team1Runs: number;
+  team2Runs?: number;
+  team1Wickets?: number;
+  team2Wickets?: number;
+}
+
+export interface PartnershipInfo {
+  player1: string;
+  player2: string;
+  runs: number;
+  balls: number;
+  fours: number;
+  sixes: number;
+}
+
+export interface BoundaryBreakdown {
+  dotsPercentage: number;
+  singlesDoublesPercentage: number;
+  foursCount: number;
+  sixesCount: number;
+  totalBoundaryRuns: number;
+}
+
+export interface HeadToHeadInfo {
+  totalMatches: number;
+  team1Wins: number;
+  team2Wins: number;
+  noResult: number;
+  avgVenueScore: number;
+  tossWinner: string;
+  tossDecision: string;
+  paceWicketsPct: number;
+  spinWicketsPct: number;
+}
+
+export interface FootballMatchStats {
+  possession: [number, number]; // [48, 52]
+  shots: [number, number];
+  shotsOnTarget: [number, number];
+  expectedGoals: [number, number];
+  passes: [number, number];
+  passAccuracy: [number, number];
+  fouls: [number, number];
+  yellowCards: [number, number];
+  corners: [number, number];
+}
+
 export interface MatchDetails {
   id: string;
   sport: SportType;
@@ -94,6 +166,19 @@ export interface MatchDetails {
   };
   
   viewersCount: number;
+
+  // Expanded High-Density Statistics
+  scorecard?: {
+    team1Batting: ScorecardBattingItem[];
+    team1Bowling: ScorecardBowlingItem[];
+    team2Batting: ScorecardBattingItem[];
+    team2Bowling: ScorecardBowlingItem[];
+  };
+  overProgression?: OverProgressionPoint[];
+  partnership?: PartnershipInfo;
+  boundaryBreakdown?: BoundaryBreakdown;
+  headToHead?: HeadToHeadInfo;
+  footballStats?: FootballMatchStats;
 }
 
 export interface StandingItem {

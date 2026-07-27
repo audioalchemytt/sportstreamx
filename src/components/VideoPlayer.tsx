@@ -48,6 +48,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [showAudioMenu, setShowAudioMenu] = useState(false);
   const [cheerAnim, setCheerAnim] = useState(false);
   const [showIframe, setShowIframe] = useState(false);
+  const [isGraphicStatsMode, setIsGraphicStatsMode] = useState(false);
 
   const currentStream = match.videoStreams[activeStreamIndex] || match.videoStreams[0];
 
@@ -121,9 +122,97 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   return (
     <div className="relative bg-[#000000] rounded-2xl overflow-hidden border border-[#222D40] shadow-[0_0_40px_rgba(0,0,0,0.8)] group">
       
-      {/* Video / Embed Stream element */}
+      {/* Video / Embed Stream / Graphic Stats Mode element */}
       <div className="relative aspect-video w-full bg-black flex items-center justify-center overflow-hidden">
-        {currentStream.iframeUrl && showIframe ? (
+        {isGraphicStatsMode ? (
+          /* Live Graphic Broadcast Simulator for Non-Streamers */
+          <div className="w-full h-full bg-gradient-to-br from-[#0B0E14] via-[#121824] to-[#0B0E14] p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden border-2 border-[#EAB308]/30">
+            {/* Background Field Lines Graphic Effect */}
+            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#FACC15_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
+
+            {/* Top Bar Banner */}
+            <div className="flex items-center justify-between z-10">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-1 rounded-md bg-[#FACC15] text-black font-extrabold text-[10px] uppercase tracking-wider flex items-center gap-1">
+                  <Gauge className="w-3 h-3" />
+                  HIGH-DENSITY STATS MODE ACTIVE
+                </span>
+                <span className="text-xs font-mono text-[#38BDF8] hidden sm:inline">NO VIDEO STREAM REQUIRED</span>
+              </div>
+              <button
+                onClick={() => setIsGraphicStatsMode(false)}
+                className="px-2.5 py-1 rounded bg-[#1E293B] hover:bg-[#334155] text-white text-xs font-bold transition-all border border-[#334155]"
+              >
+                📹 Return to Video Feed
+              </button>
+            </div>
+
+            {/* Main Scoreboard Center Display */}
+            <div className="z-10 my-auto text-center space-y-3">
+              <div className="text-[11px] font-extrabold text-[#FACC15] uppercase tracking-widest">
+                {match.tournament} • {match.venue}
+              </div>
+
+              <div className="flex items-center justify-center gap-4 sm:gap-12">
+                {/* Team 1 */}
+                <div className="text-center">
+                  <div className="text-base sm:text-2xl font-black text-white">{match.team1.shortName}</div>
+                  <div className="text-xl sm:text-4xl font-black text-[#FDE047] font-mono mt-1">{match.team1Score}</div>
+                </div>
+
+                <div className="text-lg sm:text-2xl font-black text-[#64748B]">VS</div>
+
+                {/* Team 2 */}
+                <div className="text-center">
+                  <div className="text-base sm:text-2xl font-black text-white">{match.team2.shortName}</div>
+                  <div className="text-xl sm:text-4xl font-black text-white font-mono mt-1">{match.team2Score}</div>
+                </div>
+              </div>
+
+              <div className="inline-block bg-[#1A2234] border border-[#2A354A] px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-lg">
+                {match.statusDetail}
+              </div>
+
+              {/* On-Crease Performers Quick Matrix */}
+              {match.currentBatsmen && match.currentBatsmen.length > 0 && (
+                <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-xl mx-auto text-left text-xs">
+                  {match.currentBatsmen.map((b) => (
+                    <div key={b.id} className="bg-[#0B0E14]/90 border border-[#222D40] p-2 rounded-lg flex items-center justify-between">
+                      <div>
+                        <div className="font-bold text-white flex items-center gap-1">
+                          <span>{b.name}</span>
+                          {b.isBatting && <span className="text-[9px] bg-[#EAB308] text-black px-1 rounded">🏏 STRIKE</span>}
+                        </div>
+                        <div className="text-[10px] text-[#94A3B8]">SR: {b.strikeRate}</div>
+                      </div>
+                      <div className="font-mono text-sm font-black text-[#FDE047]">
+                        {b.runs} <span className="text-xs text-[#94A3B8]">({b.balls})</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Bottom Match Ticker */}
+            <div className="z-10 flex items-center justify-between bg-[#0B0E14]/80 p-2 rounded-xl border border-[#222D40] text-xs">
+              <span className="text-[#94A3B8] font-bold">Recent Balls:</span>
+              <div className="flex items-center gap-1">
+                {match.recentBalls?.map((b, i) => (
+                  <span
+                    key={i}
+                    className={`px-2 py-0.5 rounded font-mono font-extrabold text-xs ${
+                      b === '6' ? 'bg-[#FACC15] text-black' : b === '4' ? 'bg-[#38BDF8] text-black' : b === 'W' ? 'bg-[#EF4444] text-white' : 'bg-[#1E293B] text-white'
+                    }`}
+                  >
+                    {b}
+                  </span>
+                ))}
+              </div>
+              <span className="text-[#10B981] font-mono font-bold hidden sm:inline">CRR: {match.currentRunRate || '9.17'}</span>
+            </div>
+          </div>
+        ) : currentStream.iframeUrl && showIframe ? (
           <iframe
             src={currentStream.iframeUrl}
             title={currentStream.label}
@@ -256,7 +345,20 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       <div className="bg-[#121722] border-t border-[#222D40] p-3 flex flex-wrap items-center justify-between gap-3">
         {/* Multi-Cam Selectors */}
         <div className="flex items-center gap-2 overflow-x-auto">
-          <span className="text-xs font-bold text-[#94A3B8] flex items-center gap-1 uppercase tracking-wider shrink-0">
+          <button
+            onClick={() => setIsGraphicStatsMode(!isGraphicStatsMode)}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer shrink-0 border ${
+              isGraphicStatsMode
+                ? 'bg-[#10B981] text-black border-[#10B981] shadow-[0_0_12px_rgba(16,185,129,0.4)]'
+                : 'bg-[#FACC15]/10 text-[#FACC15] border-[#FACC15]/40 hover:bg-[#FACC15] hover:text-black'
+            }`}
+            title="Toggle Live Graphic Match Center for non-streamers"
+          >
+            <Gauge className="w-3.5 h-3.5" />
+            <span>📊 Live Graphic Stats Mode</span>
+          </button>
+
+          <span className="text-xs font-bold text-[#94A3B8] flex items-center gap-1 uppercase tracking-wider shrink-0 ml-1">
             <Camera className="w-3.5 h-3.5 text-[#FACC15]" />
             CAM:
           </span>

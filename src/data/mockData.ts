@@ -181,7 +181,90 @@ export const MOCK_IPL_MATCH: MatchDetails = {
     ]
   },
 
-  viewersCount: 4250800
+  viewersCount: 4250800,
+
+  // High-Density Match Statistics
+  scorecard: {
+    team1Batting: [
+      { id: 'sb1', name: 'Ruturaj Gaikwad', status: 'c Rohit b Bumrah', runs: 45, balls: 28, fours: 5, sixes: 2, strikeRate: 160.7 },
+      { id: 'sb2', name: 'Rachin Ravindra', status: 'b Coetzee', runs: 28, balls: 18, fours: 3, sixes: 1, strikeRate: 155.5 },
+      { id: 'sb3', name: 'Shivam Dube', status: 'c Hardik b Chawla', runs: 22, balls: 12, fours: 1, sixes: 2, strikeRate: 183.3 },
+      { id: 'sb4', name: 'Ajinkya Rahane', status: 'c Kishan b Bumrah', runs: 8, balls: 6, fours: 1, sixes: 0, strikeRate: 133.3 },
+      { id: 'sb5', name: 'Ravindra Jadeja', status: 'not out', runs: 34, balls: 19, fours: 3, sixes: 1, strikeRate: 178.9, isCurrent: true },
+      { id: 'sb6', name: 'MS Dhoni', status: 'not out', runs: 28, balls: 11, fours: 2, sixes: 3, strikeRate: 254.5, isCurrent: true }
+    ],
+    team1Bowling: [
+      { id: 'sbo1', name: 'Jasprit Bumrah', overs: '3.0', maidens: 0, runs: 22, wickets: 2, economy: 7.33, isCurrent: true },
+      { id: 'sbo2', name: 'Gerald Coetzee', overs: '4.0', maidens: 0, runs: 38, wickets: 1, economy: 9.50 },
+      { id: 'sbo3', name: 'Piyush Chawla', overs: '4.0', maidens: 0, runs: 32, wickets: 1, economy: 8.00 },
+      { id: 'sbo4', name: 'Hardik Pandya', overs: '3.0', maidens: 0, runs: 35, wickets: 0, economy: 11.66 },
+      { id: 'sbo5', name: 'Romario Shepherd', overs: '4.0', maidens: 0, runs: 38, wickets: 0, economy: 9.50 }
+    ],
+    team2Batting: [
+      { id: 'sb7', name: 'Rohit Sharma', status: 'c Dhoni b Pathirana', runs: 68, balls: 42, fours: 7, sixes: 4, strikeRate: 161.9 },
+      { id: 'sb8', name: 'Ishan Kishan', status: 'c Rahane b Santner', runs: 24, balls: 15, fours: 3, sixes: 1, strikeRate: 160.0 },
+      { id: 'sb9', name: 'Suryakumar Yadav', status: 'c Jadeja b Pathirana', runs: 39, balls: 22, fours: 4, sixes: 2, strikeRate: 177.2 },
+      { id: 'sb10', name: 'Hardik Pandya', status: 'b Pathirana', runs: 42, balls: 26, fours: 3, sixes: 2, strikeRate: 161.5 },
+      { id: 'sb11', name: 'Tilak Varma', status: 'run out (Dhoni)', runs: 5, balls: 4, fours: 0, sixes: 0, strikeRate: 125.0 }
+    ],
+    team2Bowling: [
+      { id: 'sbo6', name: 'Matheesha Pathirana', overs: '4.0', maidens: 0, runs: 36, wickets: 3, economy: 9.00 },
+      { id: 'sbo7', name: 'Mitchell Santner', overs: '4.0', maidens: 0, runs: 28, wickets: 1, economy: 7.00 },
+      { id: 'sbo8', name: 'Deepak Chahar', overs: '4.0', maidens: 0, runs: 42, wickets: 1, economy: 10.50 },
+      { id: 'sbo9', name: 'Tushar Deshpande', overs: '4.0', maidens: 0, runs: 44, wickets: 1, economy: 11.00 },
+      { id: 'sbo10', name: 'Ravindra Jadeja', overs: '4.0', maidens: 0, runs: 32, wickets: 0, economy: 8.00 }
+    ]
+  },
+
+  overProgression: [
+    { over: 1, team1Runs: 8, team2Runs: 10, team1Wickets: 0, team2Wickets: 0 },
+    { over: 2, team1Runs: 18, team2Runs: 22, team1Wickets: 0, team2Wickets: 0 },
+    { over: 3, team1Runs: 29, team2Runs: 35, team1Wickets: 0, team2Wickets: 0 },
+    { over: 4, team1Runs: 42, team2Runs: 48, team1Wickets: 0, team2Wickets: 0 },
+    { over: 5, team1Runs: 50, team2Runs: 56, team1Wickets: 1, team2Wickets: 0 },
+    { over: 6, team1Runs: 58, team2Runs: 65, team1Wickets: 1, team2Wickets: 1 },
+    { over: 7, team1Runs: 66, team2Runs: 72, team1Wickets: 1, team2Wickets: 1 },
+    { over: 8, team1Runs: 75, team2Runs: 82, team1Wickets: 2, team2Wickets: 1 },
+    { over: 9, team1Runs: 84, team2Runs: 92, team1Wickets: 2, team2Wickets: 2 },
+    { over: 10, team1Runs: 95, team2Runs: 102, team1Wickets: 2, team2Wickets: 2 },
+    { over: 11, team1Runs: 104, team2Runs: 112, team1Wickets: 3, team2Wickets: 2 },
+    { over: 12, team1Runs: 112, team2Runs: 120, team1Wickets: 3, team2Wickets: 3 },
+    { over: 13, team1Runs: 120, team2Runs: 128, team1Wickets: 4, team2Wickets: 3 },
+    { over: 14, team1Runs: 128, team2Runs: 138, team1Wickets: 4, team2Wickets: 4 },
+    { over: 15, team1Runs: 136, team2Runs: 148, team1Wickets: 4, team2Wickets: 4 },
+    { over: 16, team1Runs: 145, team2Runs: 160, team1Wickets: 4, team2Wickets: 5 },
+    { over: 17, team1Runs: 154, team2Runs: 172, team1Wickets: 4, team2Wickets: 6 },
+    { over: 18, team1Runs: 165, team2Runs: 182, team1Wickets: 4, team2Wickets: 6 }
+  ],
+
+  partnership: {
+    player1: 'MS Dhoni',
+    player2: 'Ravindra Jadeja',
+    runs: 58,
+    balls: 24,
+    fours: 5,
+    sixes: 4
+  },
+
+  boundaryBreakdown: {
+    dotsPercentage: 32,
+    singlesDoublesPercentage: 42,
+    foursCount: 16,
+    sixesCount: 9,
+    totalBoundaryRuns: 118
+  },
+
+  headToHead: {
+    totalMatches: 36,
+    team1Wins: 17,
+    team2Wins: 19,
+    noResult: 0,
+    avgVenueScore: 174,
+    tossWinner: 'Chennai Super Kings',
+    tossDecision: 'Elected to field first',
+    paceWicketsPct: 62,
+    spinWicketsPct: 38
+  }
 };
 
 // --- CRICKET MATCH 2: RCB vs KKR ---
