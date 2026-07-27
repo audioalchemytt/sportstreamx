@@ -1,0 +1,6 @@
+{
+  "name": "SportStream X",
+  "description": "Live sports streaming, match center and IPL 2025 dashboard with real-time stats, commentary, video multi-cam streams, and win probabilities.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,107 @@
+import React, { useState } from 'react';
+import { Play, Film, Eye, Clock, X } from 'lucide-react';
+import { HighlightClip } from '../types';
+import { MOCK_HIGHLIGHTS } from '../data/mockData';
+
+export const HighlightsVault: React.FC = () => {
+  const [selectedClip, setSelectedClip] = useState<HighlightClip | null>(null);
+
+  return (
+    <div className="bg-[#121722] border border-[#222D40] rounded-2xl p-4 shadow-xl text-white">
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-[#222D40] pb-3 mb-4">
+        <div className="flex items-center gap-2">
+          <Film className="w-5 h-5 text-[#FACC15]" />
+          <div>
+            <h3 className="font-extrabold text-sm uppercase text-white tracking-wide">
+              MATCH HIGHLIGHTS & REPLAY VAULT
+            </h3>
+            <p className="text-[11px] text-[#94A3B8]">Key moments, mega sixes, and goal replays</p>
+          </div>
+        </div>
+
+        <span className="text-xs font-bold text-[#FACC15] bg-[#FACC15]/10 px-2.5 py-1 rounded-full border border-[#FACC15]/30">
+          ULTRA HD REPLAYS
+        </span>
+      </div>
+
+      {/* Grid of Highlight Clips */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {MOCK_HIGHLIGHTS.map((clip) => (
+          <div
+            key={clip.id}
+            onClick={() => setSelectedClip(clip)}
+            className="group relative bg-[#0B0E14] border border-[#1E2738] rounded-xl overflow-hidden hover:border-[#EAB308] transition-all cursor-pointer shadow-md"
+          >
+            {/* Thumbnail */}
+            <div className="relative aspect-video w-full overflow-hidden bg-black">
+              <img
+                src={clip.thumbnail}
+                alt={clip.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-all duration-300 opacity-90 group-hover:opacity-100"
+              />
+
+              {/* Play Button Overlay */}
+              <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition-all">
+                <div className="w-10 h-10 rounded-full bg-[#EAB308] text-black flex items-center justify-center shadow-[0_0_20px_rgba(234,179,8,0.8)] group-hover:scale-110 transition-all">
+                  <Play className="w-5 h-5 fill-black translate-x-0.5" />
+                </div>
+              </div>
+
+              {/* Duration Badge */}
+              <span className="absolute bottom-2 right-2 bg-black/80 backdrop-blur text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded">
+                {clip.duration}
+              </span>
+
+              {/* Category Badge */}
+              <span className="absolute top-2 left-2 bg-[#EAB308] text-black font-extrabold text-[10px] uppercase px-2 py-0.5 rounded">
+                {clip.category}
+              </span>
+            </div>
+
+            {/* Info */}
+            <div className="p-3">
+              <h4 className="font-bold text-xs text-white line-clamp-2 group-hover:text-[#FDE047] transition-colors">
+                {clip.title}
+              </h4>
+              <div className="flex items-center justify-between mt-2 text-[10px] text-[#94A3B8]">
+                <span className="flex items-center gap-1">
+                  <Eye className="w-3 h-3 text-[#38BDF8]" />
+                  {clip.views}
+                </span>
+                <span>{clip.timeAgo}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Video Modal Player */}
+      {selectedClip && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-[#121722] border border-[#2A354A] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl relative">
+            <div className="flex items-center justify-between p-4 border-b border-[#222D40]">
+              <h3 className="font-bold text-sm text-white">{selectedClip.title}</h3>
+              <button
+                onClick={() => setSelectedClip(null)}
+                className="p-1.5 bg-[#1A2234] hover:bg-[#25314A] rounded-full text-[#94A3B8] hover:text-white transition-all cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="aspect-video w-full bg-black">
+              <video
+                src={selectedClip.videoUrl}
+                controls
+                autoPlay
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+};

@@ -1,0 +1,161 @@
+import React, { useState } from 'react';
+import { Send, Users, Heart, MessageSquare, ThumbsUp, ShieldAlert, Award } from 'lucide-react';
+import { ChatMessage } from '../types';
+import { MOCK_INITIAL_CHAT } from '../data/mockData';
+
+interface LiveChatFanHubProps {
+  onSendMessage?: (msg: string) => void;
+}
+
+export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
+  const [messages, setMessages] = useState<ChatMessage[]>(MOCK_INITIAL_CHAT);
+  const [inputText, setInputText] = useState('');
+  const [selectedTeam, setSelectedTeam] = useState<'CSK' | 'MI'>('CSK');
+  const [pollVotes, setPollVotes] = useState({ CSK: 74, MI: 26 });
+  const [hasVoted, setHasVoted] = useState(false);
+
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inputText.trim()) return;
+
+    const newMsg: ChatMessage = {
+      id: `user-${Date.now()}`,
+      user: 'You (Fan)',
+      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80',
+      message: inputText.trim(),
+      time: 'Just now',
+      teamSupport: selectedTeam,
+      badge: 'FAN'
+    };
+
+    setMessages((prev) => [newMsg, ...prev]);
+    setInputText('');
+  };
+
+  const handleVote = (team: 'CSK' | 'MI') => {
+    if (hasVoted) return;
+    setPollVotes((prev) => ({
+      ...prev,
+      [team]: prev[team] + 1,
+    }));
+    setHasVoted(true);
+  };
+
+  return (
+    <div className="bg-[#121722] border border-[#222D40] rounded-2xl p-4 shadow-xl text-white flex flex-col h-full">
+      
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-[#222D40] pb-3 mb-3">
+        <div className="flex items-center gap-2">
+          <Users className="w-5 h-5 text-[#38BDF8]" />
+          <div>
+            <h3 className="font-extrabold text-sm uppercase text-white tracking-wide">
+              LIVE FAN CHAT & POLLS
+            </h3>
+            <p className="text-[11px] text-[#94A3B8]">1.4M fans connected in stream</p>
+          </div>
+        </div>
+
+        {/* Team pledge toggle */}
+        <div className="flex items-center gap-1 bg-[#0B0E14] p-1 rounded-lg border border-[#222D40] text-[10px] font-bold">
+          <button
+            onClick={() => setSelectedTeam('CSK')}
+            className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
+              selectedTeam === 'CSK' ? 'bg-[#FACC15] text-black' : 'text-[#94A3B8]'
+            }`}
+          >
+            CSK 💛
+          </button>
+          <button
+            onClick={() => setSelectedTeam('MI')}
+            className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
+              selectedTeam === 'MI' ? 'bg-[#2563EB] text-white' : 'text-[#94A3B8]'
+            }`}
+          >
+            MI 💙
+          </button>
+        </div>
+      </div>
+
+      {/* Live Fan Poll Card */}
+      <div className="bg-[#0B0E14] border border-[#1E2738] rounded-xl p-3 mb-3">
+        <div className="flex items-center justify-between text-xs font-bold mb-2">
+          <span className="text-[#FACC15] uppercase">FAN POLL: WHO WILL WIN MATCH 28?</span>
+          <span className="text-[10px] text-[#94A3B8]">{pollVotes.CSK + pollVotes.MI} votes</span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            onClick={() => handleVote('CSK')}
+            disabled={hasVoted}
+            className={`p-2 rounded-lg border text-left text-xs font-extrabold flex items-center justify-between transition-all cursor-pointer ${
+              hasVoted ? 'bg-[#182133] border-[#EAB308] text-[#FACC15]' : 'bg-[#121722] border-[#222D40] hover:border-[#EAB308]'
+            }`}
+          >
+            <span>CSK 💛</span>
+            <span>{Math.round((pollVotes.CSK / (pollVotes.CSK + pollVotes.MI)) * 100)}%</span>
+          </button>
+
+          <button
+            onClick={() => handleVote('MI')}
+            disabled={hasVoted}
+            className={`p-2 rounded-lg border text-left text-xs font-extrabold flex items-center justify-between transition-all cursor-pointer ${
+              hasVoted ? 'bg-[#182133] border-[#2563EB] text-[#38BDF8]' : 'bg-[#121722] border-[#222D40] hover:border-[#2563EB]'
+            }`}
+          >
+            <span>MI 💙</span>
+            <span>{Math.round((pollVotes.MI / (pollVotes.CSK + pollVotes.MI)) * 100)}%</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Messages Stream */}
+      <div className="flex-1 space-y-2.5 overflow-y-auto max-h-[280px] pr-1 mb-3 scrollbar-thin">
+        {messages.map((m) => (
+          <div key={m.id} className="flex items-start gap-2 bg-[#0B0E14] p-2.5 rounded-xl border border-[#1E2738]">
+            <img src={m.avatar} alt={m.user} className="w-7 h-7 rounded-full object-cover mt-0.5" />
+            <div className="flex-1 text-xs">
+              <div className="flex items-center justify-between mb-0.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-bold text-white">{m.user}</span>
+                  {m.teamSupport && (
+                    <span className={`px-1.5 py-0.2 text-[9px] rounded font-bold ${
+                      m.teamSupport === 'CSK' ? 'bg-[#FACC15] text-black' : 'bg-[#2563EB] text-white'
+                    }`}>
+                      {m.teamSupport}
+                    </span>
+                  )}
+                  {m.badge && (
+                    <span className="px-1.5 py-0.2 text-[9px] rounded bg-[#0284C7]/20 text-[#38BDF8] font-mono">
+                      {m.badge}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] text-[#64748B]">{m.time}</span>
+              </div>
+              <p className="text-[#CBD5E1] text-[11px]">{m.message}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Message Composer */}
+      <form onSubmit={handleSend} className="flex items-center gap-2">
+        <input
+          type="text"
+          value={inputText}
+          onChange={(e) => setInputText(e.target.value)}
+          placeholder={`Chat as ${selectedTeam} supporter...`}
+          className="flex-1 bg-[#0B0E14] border border-[#2A354A] focus:border-[#EAB308] text-xs text-white placeholder-[#64748B] rounded-xl px-3 py-2 outline-none"
+        />
+        <button
+          type="submit"
+          className="p-2.5 bg-gradient-to-r from-[#EAB308] to-[#CA8A04] text-black font-bold rounded-xl hover:scale-105 transition-all cursor-pointer"
+        >
+          <Send className="w-4 h-4 fill-black" />
+        </button>
+      </form>
+
+    </div>
+  );
+};
