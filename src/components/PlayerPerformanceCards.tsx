@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { User, Flame, Zap, Award, Shield } from 'lucide-react';
 import { MatchDetails, Player } from '../types';
+import { SafeImage } from './SafeImage';
 
 interface PlayerPerformanceCardsProps {
   match: MatchDetails;
@@ -44,10 +45,12 @@ export const PlayerPerformanceCards: React.FC<PlayerPerformanceCardsProps> = ({ 
               </div>
             )}
 
-            <img
+            <SafeImage
               src={batsman.avatar}
               alt={batsman.name}
-              className="w-12 h-12 rounded-full object-cover border-2 border-[#FACC15]"
+              fallbackType="player"
+              teamColor={match.team1.color}
+              className="w-12 h-12 rounded-full object-cover border-2 border-[#FACC15] shrink-0"
             />
 
             <div className="flex-1">
@@ -75,10 +78,12 @@ export const PlayerPerformanceCards: React.FC<PlayerPerformanceCardsProps> = ({ 
       {match.currentBowler && (
         <div className="bg-[#0B0E14] border border-[#1E2738] rounded-xl p-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img
+            <SafeImage
               src={match.currentBowler.avatar}
               alt={match.currentBowler.name}
-              className="w-12 h-12 rounded-full object-cover border-2 border-[#38BDF8]"
+              fallbackType="player"
+              teamColor={match.team2.color}
+              className="w-12 h-12 rounded-full object-cover border-2 border-[#38BDF8] shrink-0"
             />
             <div>
               <div className="text-xs font-bold text-white flex items-center gap-1.5">
@@ -138,7 +143,13 @@ export const PlayerPerformanceCards: React.FC<PlayerPerformanceCardsProps> = ({ 
               className="bg-[#0B0E14] p-2 rounded-lg border border-[#1E2738] flex items-center justify-between text-xs"
             >
               <div className="flex items-center gap-2">
-                <img src={player.avatar} alt={player.name} className="w-7 h-7 rounded-full object-cover" />
+                <SafeImage
+                  src={player.avatar}
+                  alt={player.name}
+                  fallbackType="player"
+                  teamColor={currentTeam.color}
+                  className="w-7 h-7 rounded-full object-cover shrink-0"
+                />
                 <div>
                   <div className="font-bold text-white">{player.name}</div>
                   <div className="text-[9px] text-[#64748B]">{player.role}</div>
@@ -158,3 +169,4 @@ export const PlayerPerformanceCards: React.FC<PlayerPerformanceCardsProps> = ({ 
     </div>
   );
 };
+

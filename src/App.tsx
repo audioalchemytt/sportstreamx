@@ -13,6 +13,7 @@ import { PlayerPerformanceCards } from './components/PlayerPerformanceCards';
 import { HighlightsVault } from './components/HighlightsVault';
 import { AiMatchInsightsModal } from './components/AiMatchInsightsModal';
 import { StreamHubSelector } from './components/StreamHubSelector';
+import { SafeImage } from './components/SafeImage';
 import { Radio, Flame, Sparkles, Trophy, Tv, LayoutDashboard, Share2, AlertCircle } from 'lucide-react';
 
 export default function App() {
@@ -82,8 +83,30 @@ export default function App() {
             </div>
             <div>
               <div className="flex items-center gap-2">
+                <SafeImage
+                  src={currentMatch.team1.logo}
+                  alt={currentMatch.team1.name}
+                  fallbackType="team"
+                  teamName={currentMatch.team1.name}
+                  shortName={currentMatch.team1.shortName}
+                  teamColor={currentMatch.team1.color}
+                  className="w-5 h-5 rounded-md object-contain shrink-0"
+                />
+                <span className="font-extrabold text-xs text-[#FDE047]">{currentMatch.team1.shortName}</span>
+                <span className="text-[#64748B] font-black text-xs">VS</span>
+                <SafeImage
+                  src={currentMatch.team2.logo}
+                  alt={currentMatch.team2.name}
+                  fallbackType="team"
+                  teamName={currentMatch.team2.name}
+                  shortName={currentMatch.team2.shortName}
+                  teamColor={currentMatch.team2.color}
+                  className="w-5 h-5 rounded-md object-contain shrink-0"
+                />
+                <span className="font-extrabold text-xs text-white">{currentMatch.team2.shortName}</span>
+                <span className="text-xs text-[#64748B]">•</span>
                 <span className="font-black text-sm uppercase text-white tracking-wide">
-                  {currentMatch.sport === 'cricket' ? '🏏 TATA IPL 2025 & WORLD CRICKET' : '⚽ LA LIGA & EUROPEAN FOOTBALL HUB'}
+                  {currentMatch.sport === 'cricket' ? '🏏 TATA IPL 2025' : '⚽ EUROPEAN FOOTBALL HUB'}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-black uppercase animate-pulse">
                   {currentMatch.tournament}

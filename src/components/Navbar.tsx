@@ -15,6 +15,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { SportType } from '../types';
+import { SafeImage } from './SafeImage';
 
 interface NavbarProps {
   activeSport: SportType;
@@ -170,9 +171,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* User Profile Avatar */}
           <div className="w-9 h-9 rounded-full bg-gradient-to-r from-[#FACC15] to-[#F59E0B] p-[1.5px] cursor-pointer">
-            <img
+            <SafeImage
               src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80"
               alt="User profile"
+              fallbackType="user"
               className="w-full h-full rounded-full object-cover"
             />
           </div>

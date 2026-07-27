@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Send, Users, Heart, MessageSquare, ThumbsUp, ShieldAlert, Award } from 'lucide-react';
 import { ChatMessage } from '../types';
 import { MOCK_INITIAL_CHAT } from '../data/mockData';
+import { SafeImage } from './SafeImage';
 
 interface LiveChatFanHubProps {
   onSendMessage?: (msg: string) => void;
@@ -113,7 +114,12 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
       <div className="flex-1 space-y-2.5 overflow-y-auto max-h-[280px] pr-1 mb-3 scrollbar-thin">
         {messages.map((m) => (
           <div key={m.id} className="flex items-start gap-2 bg-[#0B0E14] p-2.5 rounded-xl border border-[#1E2738]">
-            <img src={m.avatar} alt={m.user} className="w-7 h-7 rounded-full object-cover mt-0.5" />
+            <SafeImage
+              src={m.avatar}
+              alt={m.user}
+              fallbackType="user"
+              className="w-7 h-7 rounded-full object-cover mt-0.5 shrink-0"
+            />
             <div className="flex-1 text-xs">
               <div className="flex items-center justify-between mb-0.5">
                 <div className="flex items-center gap-1.5">
@@ -159,3 +165,4 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
     </div>
   );
 };
+

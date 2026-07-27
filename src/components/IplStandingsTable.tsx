@@ -1,6 +1,7 @@
 import React from 'react';
 import { Trophy, TrendingUp, ShieldCheck } from 'lucide-react';
 import { StandingItem } from '../types';
+import { SafeImage } from './SafeImage';
 
 interface IplStandingsTableProps {
   standings: StandingItem[];
@@ -62,10 +63,15 @@ export const IplStandingsTable: React.FC<IplStandingsTableProps> = ({ standings 
                   </td>
 
                   <td className="py-3 px-3 font-bold text-white">
-                    <div className="flex items-center gap-2">
-                      <div
-                        className="w-3 h-3 rounded-full"
-                        style={{ backgroundColor: item.team.color }}
+                    <div className="flex items-center gap-2.5">
+                      <SafeImage
+                        src={item.team.logo}
+                        alt={item.team.name}
+                        fallbackType="team"
+                        teamName={item.team.name}
+                        shortName={item.team.shortName}
+                        teamColor={item.team.color}
+                        className="w-6 h-6 rounded-md object-contain shrink-0"
                       />
                       <span>{item.team.name}</span>
                       <span className="text-[10px] text-[#94A3B8] font-mono">({item.team.shortName})</span>
@@ -108,3 +114,4 @@ export const IplStandingsTable: React.FC<IplStandingsTableProps> = ({ standings 
     </div>
   );
 };
+

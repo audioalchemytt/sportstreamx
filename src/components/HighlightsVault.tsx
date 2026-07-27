@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Play, Film, Eye, Clock, X } from 'lucide-react';
 import { HighlightClip } from '../types';
 import { MOCK_HIGHLIGHTS } from '../data/mockData';
+import { SafeImage } from './SafeImage';
 
 export const HighlightsVault: React.FC = () => {
   const [selectedClip, setSelectedClip] = useState<HighlightClip | null>(null);
@@ -35,9 +36,10 @@ export const HighlightsVault: React.FC = () => {
           >
             {/* Thumbnail */}
             <div className="relative aspect-video w-full overflow-hidden bg-black">
-              <img
+              <SafeImage
                 src={clip.thumbnail}
                 alt={clip.title}
+                fallbackType="thumbnail"
                 className="w-full h-full object-cover group-hover:scale-105 transition-all duration-300 opacity-90 group-hover:opacity-100"
               />
 
@@ -105,3 +107,4 @@ export const HighlightsVault: React.FC = () => {
     </div>
   );
 };
+

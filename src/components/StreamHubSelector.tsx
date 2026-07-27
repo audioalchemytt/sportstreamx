@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MatchDetails, SportType } from '../types';
 import { Tv, Radio, Eye, Camera, Play, Sparkles, Trophy, Zap } from 'lucide-react';
+import { SafeImage } from './SafeImage';
 
 interface StreamHubSelectorProps {
   matches: MatchDetails[];
@@ -107,9 +108,10 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
               
               {/* Thumbnail Header with Badges */}
               <div className="relative aspect-video w-full bg-black overflow-hidden">
-                <img
+                <SafeImage
                   src={mainStream.thumbnail}
                   alt={m.tournament}
+                  fallbackType="thumbnail"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                 />
                 
@@ -154,7 +156,15 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
                 <div>
                   <div className="flex items-center justify-between text-xs font-bold text-white mb-1">
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: m.team1.color }} />
+                      <SafeImage
+                        src={m.team1.logo}
+                        alt={m.team1.name}
+                        fallbackType="team"
+                        teamName={m.team1.name}
+                        shortName={m.team1.shortName}
+                        teamColor={m.team1.color}
+                        className="w-4 h-4 rounded-full object-contain shrink-0"
+                      />
                       {m.team1.name}
                     </span>
                     <span className="font-mono text-[#FDE047] font-black">{m.team1Score}</span>
@@ -162,7 +172,15 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
 
                   <div className="flex items-center justify-between text-xs font-bold text-white">
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: m.team2.color }} />
+                      <SafeImage
+                        src={m.team2.logo}
+                        alt={m.team2.name}
+                        fallbackType="team"
+                        teamName={m.team2.name}
+                        shortName={m.team2.shortName}
+                        teamColor={m.team2.color}
+                        className="w-4 h-4 rounded-full object-contain shrink-0"
+                      />
                       {m.team2.name}
                     </span>
                     <span className="font-mono text-[#FDE047] font-black">{m.team2Score}</span>
@@ -195,3 +213,4 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
     </div>
   );
 };
+
