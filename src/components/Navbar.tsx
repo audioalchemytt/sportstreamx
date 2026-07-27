@@ -41,8 +41,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'trinidad_360tv', label: '360TV Trinidad Stream', icon: '📺', liveCount: 1 },
     { id: 'cricket', label: 'IPL 2025 Cricket', icon: '🏏', liveCount: 3 },
     { id: 'football', label: 'Football / Soccer', icon: '⚽', liveCount: 5 },
-    { id: 'basketball', label: 'NBA Basketball', icon: '🏀', liveCount: 2 },
-    { id: 'f1', label: 'Formula 1', icon: '🏎️', liveCount: 1 },
   ];
 
   return (

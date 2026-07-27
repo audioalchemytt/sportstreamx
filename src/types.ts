@@ -1,4 +1,4 @@
-export type SportType = 'cricket' | 'football' | 'basketball' | 'f1' | 'tennis' | 'trinidad_360tv' | 'cnc3_trinidad';
+export type SportType = 'cricket' | 'football' | 'tennis' | 'trinidad_360tv' | 'cnc3_trinidad';
 
 export type MatchStatus = 'LIVE' | 'UPCOMING' | 'FINISHED' | 'INNINGS_BREAK' | 'HALFTIME';
 
