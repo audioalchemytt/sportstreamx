@@ -1,4 +1,4 @@
-export type SportType = 'cricket' | 'football' | 'basketball' | 'f1' | 'tennis';
+export type SportType = 'cricket' | 'football' | 'basketball' | 'f1' | 'tennis' | 'trinidad_360tv';
 
 export type MatchStatus = 'LIVE' | 'UPCOMING' | 'FINISHED' | 'INNINGS_BREAK' | 'HALFTIME';
 
@@ -82,6 +82,8 @@ export interface MatchDetails {
     url: string;
     thumbnail: string;
     quality: '4K HDR' | '1080p60' | '720p';
+    iframeUrl?: string;
+    isExternalWebStream?: boolean;
   }[];
 
   commentary: BallByBallCommentary[];

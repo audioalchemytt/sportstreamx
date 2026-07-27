@@ -718,8 +718,147 @@ export const MOCK_FOOTBALL_BAY_PSG: MatchDetails = {
   viewersCount: 3600000
 };
 
+// --- TRINIDADIAN 360TV MATCH: TRINBAGO KNIGHT RIDERS VS GUYANA AMAZON WARRIORS ---
+export const MOCK_TRINIDAD_360TV_MATCH: MatchDetails = {
+  id: '360tv-trinidad-tkr-gaw',
+  sport: 'trinidad_360tv',
+  tournament: '360TV TRINIDAD LIVE • CPL T20',
+  venue: "Queen's Park Oval, Port of Spain, Trinidad & Tobago 🇹🇹",
+  status: 'LIVE',
+  statusDetail: 'TKR need 14 runs off 12 balls | Nicholas Pooran 72* (34) | 360TV Trinidad Stream Feed',
+  
+  team1: {
+    id: 'tkr',
+    name: 'Trinbago Knight Riders',
+    shortName: 'TKR',
+    logo: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=120&q=80',
+    color: '#DC2626', // Red
+    secondaryColor: '#FACC15', // Gold
+  },
+  team2: {
+    id: 'gaw',
+    name: 'Guyana Amazon Warriors',
+    shortName: 'GAW',
+    logo: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=120&q=80',
+    color: '#16A34A', // Green
+    secondaryColor: '#F59E0B',
+  },
+
+  team1Score: '178/4 (18.0 Ovs)',
+  team2Score: '191/6 (20.0 Ovs)',
+  targetScore: '192',
+  currentRunRate: 9.88,
+  requiredRunRate: 7.00,
+
+  winProbability: {
+    team1: 78,
+    team2: 22,
+  },
+
+  currentBatsmen: [
+    {
+      id: 'p-pooran',
+      name: 'Nicholas Pooran',
+      role: 'Wicket-Keeper',
+      runs: 72,
+      balls: 34,
+      fours: 5,
+      sixes: 6,
+      strikeRate: 211.7,
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80',
+      isBatting: true,
+    },
+    {
+      id: 'p-pollard',
+      name: 'Kieron Pollard',
+      role: 'All-Rounder',
+      runs: 28,
+      balls: 14,
+      fours: 2,
+      sixes: 2,
+      strikeRate: 200.0,
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80',
+      isBatting: false,
+    }
+  ],
+
+  currentBowler: {
+    id: 'p-motie',
+    name: 'Gudakesh Motie',
+    role: 'Bowler',
+    wickets: 2,
+    overs: '3.0',
+    runs: 28,
+    economy: 9.33,
+    avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&q=80',
+    isBowling: true,
+  },
+
+  recentBalls: ['6', '4', '1', '6', '2', '1'],
+
+  videoStreams: [
+    {
+      id: '360tv-trinidad-main',
+      label: '360TV Trinidad Stream (360tv.vercel.app)',
+      url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      thumbnail: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80',
+      quality: '4K HDR',
+      iframeUrl: 'https://360tv.vercel.app/',
+      isExternalWebStream: true,
+    },
+    {
+      id: '360tv-trinidad-pitch',
+      label: "Queen's Park Oval Port of Spain Cam",
+      url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      thumbnail: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
+      quality: '1080p60',
+    },
+    {
+      id: '360tv-trinidad-caribbean-feed',
+      label: 'Caribbean World Feed (360TV Broadcast)',
+      url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      thumbnail: 'https://images.unsplash.com/photo-1512719991214-e018e4a16352?auto=format&fit=crop&w=800&q=80',
+      quality: '1080p60',
+    }
+  ],
+
+  winProbHistory: [
+    { time: '0 Ov', team1Prob: 50, team2Prob: 50 },
+    { time: '10 Ov', team1Prob: 45, team2Prob: 55, eventLabel: 'Wicket' },
+    { time: '15 Ov', team1Prob: 65, team2Prob: 35, eventLabel: 'Pooran 50' },
+    { time: '18 Ov', team1Prob: 78, team2Prob: 22, eventLabel: 'Pollard 2x Sixes' },
+  ],
+
+  commentary: [
+    {
+      id: '360tv-1',
+      overOrMinute: '17.6',
+      event: 'SIX',
+      runsOrGoal: 6,
+      text: "POORAN DISPATCHES IT OUT OF QUEEN'S PARK OVAL! 360TV Trinidad live stream erupts as Nicholas Pooran hits an 88-meter monster six into the Trini stands! Live on 360tv.vercel.app!",
+      bowlerOrPlayer: 'Nicholas Pooran',
+      timestamp: 'Just now',
+      isKeyMoment: true,
+    }
+  ],
+
+  lineups: {
+    team1: [
+      { id: 'tkr-pooran', name: 'Nicholas Pooran', role: 'Wicket-Keeper', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80' },
+      { id: 'tkr-pollard', name: 'Kieron Pollard', role: 'All-Rounder', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80' },
+      { id: 'tkr-narine', name: 'Sunil Narine', role: 'All-Rounder', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80' }
+    ],
+    team2: [
+      { id: 'gaw-hope', name: 'Shai Hope', role: 'Batsman', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80' }
+    ]
+  },
+
+  viewersCount: 2850000
+};
+
 // ARRAY OF ALL LIVE MATCHES FOR EASY FILTERING
 export const ALL_LIVE_MATCHES: MatchDetails[] = [
+  MOCK_TRINIDAD_360TV_MATCH,
   MOCK_IPL_MATCH,
   MOCK_CRICKET_RCB_KKR,
   MOCK_CRICKET_IND_AUS,

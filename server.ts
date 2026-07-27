@@ -9,6 +9,11 @@ import {
   MOCK_IPL_STANDINGS, 
   MOCK_HIGHLIGHTS 
 } from './src/data/mockData.ts';
+import { requireAuth, AuthRequest } from './src/middleware/auth.ts';
+import { getOrCreateUser } from './src/db/users.ts';
+import { db } from './src/db/index.ts';
+import { favoriteTeams, userNotes } from './src/db/schema.ts';
+import { eq } from 'drizzle-orm';
 
 const app = express();
 const PORT = 3000;
@@ -33,7 +38,76 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', app: 'SportStream X', timestamp: new Date().toISOString() });
 });
 
+// Sync authenticated user into Cloud SQL
+app.post('/api/user/sync', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const uid = req.user?.uid;
+    const email = req.user?.email || '';
+    const name = req.user?.name || '';
+    if (!uid) {
+      return res.status(400).json({ error: 'Missing UID' });
+    }
+    const dbUser = await getOrCreateUser(uid, email, name);
+    res.json({ success: true, user: dbUser });
+  } catch (err: any) {
+    console.error('Error syncing user:', err);
+    res.status(500).json({ error: 'Failed to sync user to database', cause: err?.message });
+  }
+});
+
+// Get user favorite teams from Cloud SQL
+app.get('/api/user/favorites', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const uid = req.user?.uid;
+    if (!uid) return res.status(401).json({ error: 'Unauthorized' });
+    const dbUser = await getOrCreateUser(uid, req.user?.email || '');
+    const userFavorites = await db.select().from(favoriteTeams).where(eq(favoriteTeams.userId, dbUser.id));
+    res.json({ favorites: userFavorites });
+  } catch (err: any) {
+    console.error('Error fetching favorites:', err);
+    res.status(500).json({ error: 'Failed to fetch favorites', cause: err?.message });
+  }
+});
+
+// Add a favorite team to Cloud SQL
+app.post('/api/user/favorites', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const uid = req.user?.uid;
+    const { teamName, sport } = req.body;
+    if (!uid || !teamName) return res.status(400).json({ error: 'Invalid data' });
+    const dbUser = await getOrCreateUser(uid, req.user?.email || '');
+    const inserted = await db.insert(favoriteTeams).values({
+      userId: dbUser.id,
+      teamName,
+      sport: sport || 'cricket',
+    }).returning();
+    res.json({ success: true, favorite: inserted[0] });
+  } catch (err: any) {
+    console.error('Error adding favorite team:', err);
+    res.status(500).json({ error: 'Failed to add favorite team', cause: err?.message });
+  }
+});
+
 // Get Live Matches & Fixtures
+app.get('/api/sports/360tv', async (req, res) => {
+  res.json({
+    channel: '360TV Trinidad Stream Network',
+    url: 'https://360tv.vercel.app/',
+    country: 'Trinidad & Tobago 🇹🇹',
+    region: 'Caribbean',
+    status: 'ONLINE',
+    featuredTeams: ['Trinbago Knight Riders (TKR)', 'T&T Red Force', 'Guyana Amazon Warriors'],
+    currentStream: {
+      matchId: '360tv-trinidad-tkr-gaw',
+      title: 'Trinbago Knight Riders vs Guyana Amazon Warriors - CPL T20',
+      venue: "Queen's Park Oval, Port of Spain, Trinidad & Tobago",
+      score: 'TKR 178/4 (18.0 Ovs) vs GAW 191/6 (20.0 Ovs)',
+      streamUrl: 'https://360tv.vercel.app/',
+      quality: '4K HDR',
+    }
+  });
+});
+
 app.get('/api/sports/fixtures', async (req, res) => {
   const sport = (req.query.sport as string) || 'all';
 

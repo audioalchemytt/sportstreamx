@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Registered SportStream X user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserPreference": {
+      "title": "User Preference",
+      "description": "User sport preferences and settings",
+      "type": "object",
+      "properties": {
+        "favoriteSport": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile records"
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": "UserPreference",
+      "description": "User specific preferences subcollection"
+    }
+  }
+}

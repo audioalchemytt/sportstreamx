@@ -45,6 +45,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [showOverlay, setShowOverlay] = useState(true);
   const [showAudioMenu, setShowAudioMenu] = useState(false);
   const [cheerAnim, setCheerAnim] = useState(false);
+  const [showIframe, setShowIframe] = useState(false);
 
   const currentStream = match.videoStreams[activeStreamIndex] || match.videoStreams[0];
 
@@ -118,19 +119,29 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   return (
     <div className="relative bg-[#000000] rounded-2xl overflow-hidden border border-[#222D40] shadow-[0_0_40px_rgba(0,0,0,0.8)] group">
       
-      {/* Video element */}
+      {/* Video / Embed Stream element */}
       <div className="relative aspect-video w-full bg-black flex items-center justify-center overflow-hidden">
-        <video
-          ref={videoRef}
-          src={currentStream.url}
-          poster={currentStream.thumbnail}
-          onTimeUpdate={handleTimeUpdate}
-          onLoadedMetadata={handleTimeUpdate}
-          loop
-          playsInline
-          className="w-full h-full object-cover cursor-pointer"
-          onClick={togglePlay}
-        />
+        {currentStream.iframeUrl && showIframe ? (
+          <iframe
+            src={currentStream.iframeUrl}
+            title={currentStream.label}
+            className="w-full h-full border-0 z-10"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            src={currentStream.url}
+            poster={currentStream.thumbnail}
+            onTimeUpdate={handleTimeUpdate}
+            onLoadedMetadata={handleTimeUpdate}
+            loop
+            playsInline
+            className="w-full h-full object-cover cursor-pointer"
+            onClick={togglePlay}
+          />
+        )}
 
         {/* Live Top Overlay Info Bar */}
         {showOverlay && (
@@ -253,7 +264,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             return (
               <button
                 key={st.id}
-                onClick={() => setActiveStreamIndex(idx)}
+                onClick={() => {
+                  setActiveStreamIndex(idx);
+                  if (st.iframeUrl) {
+                    setShowIframe(true);
+                  } else {
+                    setShowIframe(false);
+                  }
+                }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                   isSelected
                     ? 'bg-gradient-to-r from-[#EAB308] to-[#CA8A04] text-black font-extrabold shadow-[0_0_12px_rgba(234,179,8,0.3)]'
@@ -265,6 +283,18 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               </button>
             );
           })}
+
+          {currentStream.iframeUrl && (
+            <a
+              href={currentStream.iframeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0284C7] hover:bg-[#0369A1] text-white rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer shadow-[0_0_12px_rgba(2,132,199,0.4)]"
+            >
+              <span>🇹🇹 Open 360TV Direct (360tv.vercel.app)</span>
+              <Share2 className="w-3.5 h-3.5" />
+            </a>
+          )}
         </div>
 
         {/* Controls Right: Cheer & Language & Overlay toggle */}

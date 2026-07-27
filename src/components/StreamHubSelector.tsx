@@ -14,7 +14,7 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
   currentMatch,
   onSelectMatch,
 }) => {
-  const [filterSport, setFilterSport] = useState<'all' | 'cricket' | 'football'>('all');
+  const [filterSport, setFilterSport] = useState<'all' | 'cricket' | 'football' | 'trinidad_360tv'>('all');
 
   const filteredMatches = matches.filter((m) => {
     if (filterSport === 'all') return true;
@@ -42,13 +42,13 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
               </span>
             </div>
             <p className="text-xs text-[#94A3B8] mt-0.5">
-              Select any live Cricket or Football stream with multi-camera angles & 4K HDR quality
+              Select any live Cricket, Football or 360TV Trinidad stream with 4K HDR quality
             </p>
           </div>
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center gap-1.5 bg-[#0B0E14] p-1 rounded-xl border border-[#1E2738]">
+        <div className="flex flex-wrap items-center gap-1.5 bg-[#0B0E14] p-1 rounded-xl border border-[#1E2738]">
           <button
             onClick={() => setFilterSport('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
@@ -58,6 +58,19 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
             }`}
           >
             🌐 All Streams ({matches.length})
+          </button>
+          <button
+            onClick={() => setFilterSport('trinidad_360tv')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              filterSport === 'trinidad_360tv'
+                ? 'bg-[#EAB308] text-black shadow'
+                : 'text-[#94A3B8] hover:text-white'
+            }`}
+          >
+            <span>🇹🇹 360TV Trinidad</span>
+            <span className="text-[10px] px-1.5 py-0.2 rounded bg-black/20 font-bold">
+              {matches.filter((m) => m.sport === 'trinidad_360tv').length}
+            </span>
           </button>
           <button
             onClick={() => setFilterSport('cricket')}
@@ -87,6 +100,36 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
           </button>
         </div>
 
+      </div>
+
+      {/* 360TV Trinidad Connection Banner */}
+      <div className="bg-gradient-to-r from-[#DC2626]/20 via-[#0B0E14] to-[#0284C7]/20 border border-[#DC2626]/40 p-3.5 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#DC2626] text-white font-extrabold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(220,38,38,0.5)] shrink-0">
+            🇹🇹
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-black text-[#FACC15] uppercase tracking-wider">360TV TRINIDAD STREAM NETWORK</span>
+              <span className="px-2 py-0.5 rounded bg-[#10B981]/20 border border-[#10B981]/40 text-[#34D399] text-[10px] font-bold uppercase">
+                CONNECTED & ACTIVE
+              </span>
+            </div>
+            <p className="text-xs text-[#CBD5E1] mt-0.5">
+              Live broadcast feed connected from <span className="text-[#38BDF8] font-bold">360tv.vercel.app</span> — Featuring Trinbago Knight Riders (TKR), CPL T20, T&T Red Force & Caribbean sports!
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="https://360tv.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2 bg-gradient-to-r from-[#DC2626] to-[#B91C1C] hover:from-[#EF4444] hover:to-[#DC2626] text-white rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-2 shadow-[0_0_15px_rgba(220,38,38,0.4)]"
+        >
+          <span>Launch 360TV App (360tv.vercel.app)</span>
+          <Zap className="w-4 h-4 text-[#FACC15] fill-[#FACC15]" />
+        </a>
       </div>
 
       {/* Grid of Match Streams */}

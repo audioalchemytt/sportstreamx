@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { SportType, MatchDetails, StandingItem } from './types';
-import { MOCK_IPL_MATCH, MOCK_FOOTBALL_MATCH, MOCK_IPL_STANDINGS, ALL_LIVE_MATCHES } from './data/mockData';
+import { MOCK_IPL_MATCH, MOCK_FOOTBALL_MATCH, MOCK_TRINIDAD_360TV_MATCH, MOCK_IPL_STANDINGS, ALL_LIVE_MATCHES } from './data/mockData';
 import { Navbar } from './components/Navbar';
 import { LiveTickerBar } from './components/LiveTickerBar';
 import { VideoPlayer } from './components/VideoPlayer';
@@ -43,7 +43,10 @@ export default function App() {
 
   const handleSelectSport = (sport: SportType) => {
     setActiveSport(sport);
-    if (sport === 'football') {
+    if (sport === 'trinidad_360tv') {
+      const trinidadMatch = ALL_LIVE_MATCHES.find((m) => m.sport === 'trinidad_360tv') || MOCK_TRINIDAD_360TV_MATCH;
+      setCurrentMatch(trinidadMatch);
+    } else if (sport === 'football') {
       const fbMatch = ALL_LIVE_MATCHES.find((m) => m.sport === 'football') || MOCK_FOOTBALL_MATCH;
       setCurrentMatch(fbMatch);
     } else if (sport === 'cricket') {
@@ -106,7 +109,11 @@ export default function App() {
                 <span className="font-extrabold text-xs text-white">{currentMatch.team2.shortName}</span>
                 <span className="text-xs text-[#64748B]">•</span>
                 <span className="font-black text-sm uppercase text-white tracking-wide">
-                  {currentMatch.sport === 'cricket' ? '🏏 TATA IPL 2025' : '⚽ EUROPEAN FOOTBALL HUB'}
+                  {currentMatch.sport === 'trinidad_360tv'
+                    ? '🇹🇹 360TV TRINIDAD STREAM NETWORK'
+                    : currentMatch.sport === 'cricket'
+                    ? '🏏 TATA IPL 2025'
+                    : '⚽ EUROPEAN FOOTBALL HUB'}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-black uppercase animate-pulse">
                   {currentMatch.tournament}
