@@ -18,7 +18,8 @@ import {
   LogOut,
   User as UserIcon,
   Mail,
-  Award
+  Award,
+  Crown
 } from 'lucide-react';
 import { SportType } from '../types';
 import { SafeImage } from './SafeImage';
@@ -29,6 +30,7 @@ interface NavbarProps {
   onSelectSport: (sport: SportType) => void;
   onOpenAiInsights: () => void;
   onOpenBadges?: () => void;
+  onOpenSubscribe?: () => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
 }
@@ -38,10 +40,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSelectSport,
   onOpenAiInsights,
   onOpenBadges,
+  onOpenSubscribe,
   searchQuery,
   setSearchQuery,
 }) => {
-  const { user, earnedBadges, signInWithGoogle, logout } = useAuth();
+  const { user, userStats, earnedBadges, signInWithGoogle, logout } = useAuth();
   const [isMuted, setIsMuted] = useState(false);
   const [quality, setQuality] = useState('4K HDR');
   const [showQualityMenu, setShowQualityMenu] = useState(false);
@@ -137,6 +140,20 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Action Controls Right */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           
+          {/* Subscribe for Premium Insights Button */}
+          <button
+            onClick={onOpenSubscribe}
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-[#FACC15] via-[#EAB308] to-[#D97706] text-black font-extrabold text-xs transition-all cursor-pointer hover:shadow-[0_0_18px_rgba(250,204,21,0.5)] shrink-0"
+            title="Subscribe for Premium AI Insights & 4K Streams"
+          >
+            <Crown className="w-3.5 h-3.5 text-black shrink-0" />
+            <span className="hidden md:inline">
+              {userStats?.subscriptionTier && userStats.subscriptionTier !== 'free'
+                ? `PRO (${userStats.subscriptionTier.toUpperCase()})`
+                : 'Subscribe Pro'}
+            </span>
+          </button>
+
           {/* Fan Badges Button */}
           <button
             onClick={onOpenBadges}
@@ -245,6 +262,24 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </span>
                     </div>
                   </div>
+
+                  <button
+                    onClick={() => {
+                      if (onOpenSubscribe) onOpenSubscribe();
+                      setShowUserMenu(false);
+                    }}
+                    className="w-full flex items-center justify-between py-2 px-3 mb-2 bg-gradient-to-r from-[#FACC15]/20 to-[#D97706]/20 hover:from-[#FACC15]/30 hover:to-[#D97706]/30 text-[#FACC15] text-xs font-bold rounded-xl border border-[#FACC15]/40 transition-all cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Crown className="w-4 h-4 text-[#FACC15]" />
+                      <span>
+                        {userStats?.subscriptionTier && userStats.subscriptionTier !== 'free'
+                          ? `Premium Plan (${userStats.subscriptionTier.toUpperCase()})`
+                          : 'Subscribe for Insights'}
+                      </span>
+                    </div>
+                    <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-[#FACC15]" />
+                  </button>
 
                   <button
                     onClick={() => {

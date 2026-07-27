@@ -26,6 +26,7 @@ interface VideoPlayerProps {
   cheerCount: number;
   activeStreamIndex: number;
   setActiveStreamIndex: (idx: number) => void;
+  onShareMatch?: () => void;
 }
 
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
@@ -34,6 +35,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   cheerCount,
   activeStreamIndex,
   setActiveStreamIndex,
+  onShareMatch,
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -297,9 +299,21 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           )}
         </div>
 
-        {/* Controls Right: Cheer & Language & Overlay toggle */}
+        {/* Controls Right: Share & Cheer & Language & Overlay toggle */}
         <div className="flex items-center gap-2 shrink-0">
           
+          {/* Share Match Button */}
+          {onShareMatch && (
+            <button
+              onClick={onShareMatch}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1E293B] hover:bg-[#334155] border border-[#334155] text-white rounded-lg text-xs font-bold transition-all cursor-pointer shadow-sm hover:border-[#FACC15]"
+              title="Share match link or embed code"
+            >
+              <Share2 className="w-3.5 h-3.5 text-[#FACC15]" />
+              <span className="hidden sm:inline">Share Match</span>
+            </button>
+          )}
+
           {/* Fan Cheer Explosion Button */}
           <button
             onClick={handleCheerClick}

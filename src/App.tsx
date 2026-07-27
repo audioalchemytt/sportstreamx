@@ -16,6 +16,9 @@ import { StreamHubSelector } from './components/StreamHubSelector';
 import { SafeImage } from './components/SafeImage';
 import { UserBadgesModal } from './components/UserBadgesModal';
 import { BadgeUnlockedToast } from './components/BadgeUnlockedToast';
+import { SubscribePremiumModal } from './components/SubscribePremiumModal';
+import { SubscribePremiumBanner } from './components/SubscribePremiumBanner';
+import { ShareMatchModal } from './components/ShareMatchModal';
 import { useAuth } from './context/AuthContext';
 import { Radio, Flame, Sparkles, Trophy, Tv, LayoutDashboard, Share2, AlertCircle } from 'lucide-react';
 
@@ -29,7 +32,20 @@ export default function App() {
   const [activeStreamIndex, setActiveStreamIndex] = useState(0);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [isBadgesModalOpen, setIsBadgesModalOpen] = useState(false);
+  const [isSubscribeModalOpen, setIsSubscribeModalOpen] = useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [activeCenterView, setActiveCenterView] = useState<'stream' | 'pitch' | 'stats'>('stream');
+
+  // Check URL search parameters for shared match ID on load
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const matchParam = params.get('match');
+      if (matchParam) {
+        handleSelectMatch(matchParam);
+      }
+    }
+  }, []);
 
   const handleOpenAiInsights = () => {
     setIsAiModalOpen(true);
@@ -75,6 +91,7 @@ export default function App() {
         onSelectSport={handleSelectSport}
         onOpenAiInsights={handleOpenAiInsights}
         onOpenBadges={() => setIsBadgesModalOpen(true)}
+        onOpenSubscribe={() => setIsSubscribeModalOpen(true)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
       />
@@ -138,6 +155,14 @@ export default function App() {
 
           <div className="flex items-center gap-2">
             <button
+              onClick={() => setIsShareModalOpen(true)}
+              className="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gradient-to-r from-[#1A2234] to-[#242F47] border border-[#2A354A] hover:border-[#FACC15] text-[#FACC15] hover:text-white transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
+              title="Share match link or embed"
+            >
+              <Share2 className="w-3.5 h-3.5 text-[#FACC15]" />
+              <span>Share Match</span>
+            </button>
+            <button
               onClick={() => setActiveCenterView('stream')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeCenterView === 'stream'
@@ -184,6 +209,7 @@ export default function App() {
                 cheerCount={cheerCount}
                 activeStreamIndex={activeStreamIndex}
                 setActiveStreamIndex={setActiveStreamIndex}
+                onShareMatch={() => setIsShareModalOpen(true)}
               />
             )}
 
@@ -229,6 +255,11 @@ export default function App() {
 
         </div>
 
+        {/* Subscribe for Premium Insights Banner */}
+        <SubscribePremiumBanner
+          onOpenSubscribe={() => setIsSubscribeModalOpen(true)}
+        />
+
         {/* Bottom IPL 2025 Points Table */}
         <div className="mt-8">
           <IplStandingsTable standings={standings} />
@@ -241,12 +272,26 @@ export default function App() {
         isOpen={isAiModalOpen}
         onClose={() => setIsAiModalOpen(false)}
         match={currentMatch}
+        onOpenSubscribe={() => setIsSubscribeModalOpen(true)}
       />
 
       {/* Fan Achievements & Badges Modal */}
       <UserBadgesModal
         isOpen={isBadgesModalOpen}
         onClose={() => setIsBadgesModalOpen(false)}
+      />
+
+      {/* Subscribe for Premium Insights Modal */}
+      <SubscribePremiumModal
+        isOpen={isSubscribeModalOpen}
+        onClose={() => setIsSubscribeModalOpen(false)}
+      />
+
+      {/* Share Match Modal */}
+      <ShareMatchModal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+        match={currentMatch}
       />
 
       {/* Real-time Badge Unlock Celebration Toast */}

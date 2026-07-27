@@ -1,17 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, X, BrainCircuit, Target, Lightbulb, TrendingUp, RefreshCw } from 'lucide-react';
+import { Sparkles, X, BrainCircuit, Target, Lightbulb, TrendingUp, RefreshCw, Crown, ArrowRight } from 'lucide-react';
 import { MatchDetails } from '../types';
 
 interface AiMatchInsightsModalProps {
   isOpen: boolean;
   onClose: () => void;
   match: MatchDetails;
+  onOpenSubscribe?: () => void;
 }
 
 export const AiMatchInsightsModal: React.FC<AiMatchInsightsModalProps> = ({
   isOpen,
   onClose,
   match,
+  onOpenSubscribe,
 }) => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<{
@@ -124,6 +126,27 @@ export const AiMatchInsightsModal: React.FC<AiMatchInsightsModalProps> = ({
               <p className="text-[#CBD5E1] leading-relaxed">
                 {data?.prediction || 'CSK win probability: 68% (favorable inside 19.4 overs).'}
               </p>
+            </div>
+
+            {/* Subscribe Teaser Box */}
+            <div className="p-3.5 rounded-xl bg-gradient-to-r from-[#FACC15]/15 via-[#38BDF8]/15 to-[#FACC15]/15 border border-[#FACC15]/40 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Crown className="w-5 h-5 text-[#FACC15] shrink-0" />
+                <div>
+                  <div className="font-extrabold text-white text-xs">Want deeper ball-by-ball AI predictive modeling?</div>
+                  <div className="text-[10px] text-[#CBD5E1]">Subscribe to Pro Analyst to unlock 3D hawkeye pitch radar & 4K streams</div>
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  onClose();
+                  if (onOpenSubscribe) onOpenSubscribe();
+                }}
+                className="px-3 py-1.5 bg-gradient-to-r from-[#FACC15] to-[#EAB308] text-black font-extrabold rounded-lg text-xs hover:shadow-[0_0_12px_rgba(250,204,21,0.4)] transition-all cursor-pointer shrink-0 flex items-center gap-1"
+              >
+                <span>Subscribe</span>
+                <ArrowRight className="w-3 h-3" />
+              </button>
             </div>
           </div>
         )}

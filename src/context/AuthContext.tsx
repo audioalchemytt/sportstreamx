@@ -11,6 +11,7 @@ import {
   getUserStatsAndBadges, 
   recordUserChatMessage, 
   recordUserInsightView, 
+  subscribeToPremiumTier,
   ALL_BADGES, 
   INITIAL_USER_STATS 
 } from '../lib/badgeService';
@@ -26,6 +27,7 @@ interface AuthContextType {
   logout: () => Promise<void>;
   notifyChatMessageSent: (sportType?: string) => Promise<void>;
   notifyInsightOpened: () => Promise<void>;
+  subscribeToTier: (tier: 'pro' | 'vip') => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -108,6 +110,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const subscribeToTier = async (tier: 'pro' | 'vip') => {
+    if (!user) return;
+    const { newStats, newlyUnlocked } = await subscribeToPremiumTier(user.uid, tier);
+    if (newStats) setUserStats(newStats);
+    if (newlyUnlocked && newlyUnlocked.length > 0) {
+      setLatestUnlockedBadge(newlyUnlocked[0]);
+    }
+  };
+
   const clearUnlockedModal = () => {
     setLatestUnlockedBadge(null);
   };
@@ -127,7 +138,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       signInWithGoogle, 
       logout,
       notifyChatMessageSent,
-      notifyInsightOpened
+      notifyInsightOpened,
+      subscribeToTier
     }}>
       {children}
     </AuthContext.Provider>

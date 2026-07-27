@@ -137,6 +137,8 @@ export interface UserStats {
   insightsOpened: number;
   reactionsCount: number;
   earnedBadges: string[];
+  subscriptionTier?: 'free' | 'pro' | 'vip';
+  subscribedAt?: string;
 }
 
 export interface ChatMessage {

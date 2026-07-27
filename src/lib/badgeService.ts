@@ -59,6 +59,14 @@ export const ALL_BADGES: Record<string, Badge> = {
     tier: 'Silver',
     maxProgress: 3,
   },
+  pro_analyst: {
+    id: 'pro_analyst',
+    title: 'PRO VIP Analyst',
+    description: 'Subscribed to SportStream X Premium Match Insights & Ultra Streams',
+    icon: '⚡',
+    tier: 'Platinum',
+    maxProgress: 1,
+  },
 };
 
 export const INITIAL_USER_STATS: UserStats = {
@@ -67,6 +75,7 @@ export const INITIAL_USER_STATS: UserStats = {
   insightsOpened: 0,
   reactionsCount: 0,
   earnedBadges: ['rookie'],
+  subscriptionTier: 'free',
 };
 
 export async function getUserStatsAndBadges(userId: string): Promise<{ stats: UserStats; newlyUnlocked: Badge[] }> {
@@ -227,6 +236,67 @@ export async function recordUserInsightView(
     return { newStats: stats, newlyUnlocked };
   } catch (err) {
     console.error('Error updating insight stats:', err);
+    return { newStats: INITIAL_USER_STATS, newlyUnlocked: [] };
+  }
+}
+
+export async function subscribeToPremiumTier(
+  userId: string,
+  tier: 'pro' | 'vip'
+): Promise<{ newStats: UserStats; newlyUnlocked: Badge[] }> {
+  try {
+    const userRef = doc(db, 'users', userId);
+    const snap = await getDoc(userRef);
+
+    let stats: UserStats = snap.exists()
+      ? {
+          messageCount: snap.data().messageCount || 0,
+          matchesWatched: snap.data().matchesWatched || 1,
+          insightsOpened: snap.data().insightsOpened || 0,
+          reactionsCount: snap.data().reactionsCount || 0,
+          earnedBadges: snap.data().earnedBadges || ['rookie'],
+          subscriptionTier: snap.data().subscriptionTier || 'free',
+        }
+      : { ...INITIAL_USER_STATS };
+
+    stats.subscriptionTier = tier;
+    stats.subscribedAt = new Date().toISOString();
+
+    const newlyUnlocked: Badge[] = [];
+    if (!stats.earnedBadges.includes('pro_analyst')) {
+      stats.earnedBadges.push('pro_analyst');
+      newlyUnlocked.push(ALL_BADGES['pro_analyst']);
+    }
+
+    await setDoc(
+      userRef,
+      {
+        subscriptionTier: tier,
+        subscribedAt: stats.subscribedAt,
+        earnedBadges: stats.earnedBadges,
+        lastActive: new Date().toISOString(),
+      },
+      { merge: true }
+    );
+
+    // Save badge document
+    const badgeDocRef = doc(db, 'users', userId, 'badges', 'pro_analyst');
+    await setDoc(
+      badgeDocRef,
+      {
+        badgeId: 'pro_analyst',
+        title: ALL_BADGES['pro_analyst'].title,
+        description: ALL_BADGES['pro_analyst'].description,
+        icon: ALL_BADGES['pro_analyst'].icon,
+        tier: ALL_BADGES['pro_analyst'].tier,
+        unlockedAt: new Date().toISOString(),
+      },
+      { merge: true }
+    );
+
+    return { newStats: stats, newlyUnlocked };
+  } catch (err) {
+    console.error('Error updating premium subscription:', err);
     return { newStats: INITIAL_USER_STATS, newlyUnlocked: [] };
   }
 }
