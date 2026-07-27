@@ -55,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const sportsList: { id: SportType; label: string; icon: string; liveCount?: number }[] = [
     { id: 'trinidad_360tv', label: '360TV Trinidad Stream', icon: '📺', liveCount: 1 },
-    { id: 'cricket', label: 'IPL 2025 Cricket', icon: '🏏', liveCount: 3 },
+    { id: 'cricket', label: 'IPL 2026 Cricket', icon: '🏏', liveCount: 3 },
     { id: 'football', label: 'Football / Soccer', icon: '⚽', liveCount: 5 },
   ];
 
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="text-lg sm:text-xl font-black text-[#FACC15] italic">X</span>
               </div>
               <span className="hidden sm:inline text-[9px] sm:text-[10px] font-semibold text-[#94A3B8] tracking-widest uppercase -mt-1">
-                IPL 2025 • ULTIMATE MATCH CENTER
+                IPL 2026 • ULTIMATE MATCH CENTER
               </span>
             </div>
           </div>

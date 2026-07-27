@@ -51,7 +51,7 @@ export interface WinProbabilityPoint {
 export interface MatchDetails {
   id: string;
   sport: SportType;
-  tournament: string; // e.g. "IPL 2025", "Premier League"
+  tournament: string; // e.g. "IPL 2026", "Premier League"
   venue: string;
   status: MatchStatus;
   statusDetail: string; // e.g. "CSK need 18 runs off 12 balls" or "2nd Half - 78 mins"

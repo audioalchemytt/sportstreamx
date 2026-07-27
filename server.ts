@@ -146,7 +146,7 @@ app.get('/api/sports/match/:id', (req, res) => {
   if (match) {
     return res.json(match);
   }
-  if (id === 'el-clasico-2025' || id === 'football') {
+  if (id === 'el-clasico-2026' || id === 'football') {
     return res.json(MOCK_FOOTBALL_MATCH);
   }
   return res.json(MOCK_IPL_MATCH);

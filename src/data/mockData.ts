@@ -451,7 +451,7 @@ export const MOCK_CRICKET_IND_AUS: MatchDetails = {
 
 // --- FOOTBALL MATCH 1: EL CLÁSICO (Real Madrid vs Barcelona) ---
 export const MOCK_FOOTBALL_MATCH: MatchDetails = {
-  id: 'el-clasico-2025',
+  id: 'el-clasico-2026',
   sport: 'football',
   tournament: 'La Liga EA Sports • Matchday 28',
   venue: 'Santiago Bernabéu, Madrid',

@@ -59,7 +59,7 @@ export default function App() {
     if (found) {
       setCurrentMatch(found);
       setActiveSport(found.sport);
-    } else if (matchId === 'el-clasico-2025' || matchId === 'football') {
+    } else if (matchId === 'el-clasico-2026' || matchId === 'football') {
       setCurrentMatch(MOCK_FOOTBALL_MATCH);
       setActiveSport('football');
     } else {
@@ -143,7 +143,7 @@ export default function App() {
                   {currentMatch.sport === 'trinidad_360tv'
                     ? '📺 360TV TRINIDAD STREAM NETWORK'
                     : currentMatch.sport === 'cricket'
-                    ? '🏏 TATA IPL 2025'
+                    ? '🏏 TATA IPL 2026'
                     : '⚽ EUROPEAN FOOTBALL HUB'}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-black uppercase animate-pulse">
@@ -316,7 +316,7 @@ export default function App() {
             <span className="font-extrabold text-white uppercase italic">
               SPORT<span className="text-[#FACC15]">STREAM</span> X
             </span>
-            <span>• Ultimate Live Sports Match Center & IPL 2025 Dashboard</span>
+            <span>• Ultimate Live Sports Match Center & IPL 2026 Dashboard</span>
           </div>
           <div>
             API Key Integrated: <code className="text-[#FACC15] font-mono">e94a...0694</code>
