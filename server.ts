@@ -178,7 +178,7 @@ app.post('/api/ai/match-summary', async (req, res) => {
     }
 
     const prompt = `You are SportStream X AI Match Analyst. Analyze this live match situation in 3 crisp, high-impact bullet points:
-Match: ${matchName || 'IPL 2025 CSK vs MI'}
+Match: ${matchName || 'IPL 2026 CSK vs MI'}
 Score: ${score || 'CSK 165/4 (18 Ovs), target 183'}
 Recent Action: ${commentarySnippet || 'Dhoni hit a 98m 6 off Bumrah, 18 needed off 12 balls'}.
 

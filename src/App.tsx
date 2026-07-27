@@ -263,7 +263,7 @@ export default function App() {
           onOpenSubscribe={() => setIsSubscribeModalOpen(true)}
         />
 
-        {/* Bottom IPL 2025 Points Table */}
+        {/* Bottom IPL 2026 Points Table */}
         <div className="mt-8">
           <IplStandingsTable standings={standings} />
         </div>

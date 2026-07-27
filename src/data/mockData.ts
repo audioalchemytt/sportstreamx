@@ -2,9 +2,9 @@ import { MatchDetails, StandingItem, HighlightClip, ChatMessage } from '../types
 
 // --- CRICKET MATCH 1: CSK vs MI ---
 export const MOCK_IPL_MATCH: MatchDetails = {
-  id: 'ipl-2025-csk-mi',
+  id: 'ipl-2026-csk-mi',
   sport: 'cricket',
-  tournament: 'IPL 2025 • Match 28',
+  tournament: 'IPL 2026 • Match 28',
   venue: 'MA Chidambaram Stadium, Chepauk, Chennai',
   status: 'LIVE',
   statusDetail: 'CSK need 18 runs in 12 balls to win | RRR: 9.00',
@@ -188,7 +188,7 @@ export const MOCK_IPL_MATCH: MatchDetails = {
 export const MOCK_CRICKET_RCB_KKR: MatchDetails = {
   id: 'ipl-rcb-kkr',
   sport: 'cricket',
-  tournament: 'IPL 2025 • Match 29',
+  tournament: 'IPL 2026 • Match 29',
   venue: 'M. Chinnaswamy Stadium, Bengaluru',
   status: 'LIVE',
   statusDetail: 'RCB 142/2 (13.4 Ovs) | Kohli 76* (41) • Maxwell 22* (11)',
@@ -882,7 +882,7 @@ export const MOCK_HIGHLIGHTS: HighlightClip[] = [
   {
     id: 'h1',
     title: 'MS Dhoni Finishes in Style! 28 runs off 11 balls vs MI',
-    tournament: 'IPL 2025',
+    tournament: 'IPL 2026',
     duration: '03:45',
     thumbnail: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=600&q=80',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
@@ -904,7 +904,7 @@ export const MOCK_HIGHLIGHTS: HighlightClip[] = [
   {
     id: 'h3',
     title: 'Virat Kohli 76* vs KKR - Masterclass in Bengaluru',
-    tournament: 'IPL 2025',
+    tournament: 'IPL 2026',
     duration: '04:20',
     thumbnail: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyflights.mp4',

@@ -16,14 +16,14 @@ export const IplStandingsTable: React.FC<IplStandingsTableProps> = ({ standings 
           <Trophy className="w-5 h-5 text-[#FACC15]" />
           <div>
             <h3 className="font-extrabold text-sm uppercase text-white tracking-wide">
-              IPL 2025 OFFICIAL POINTS TABLE
+              IPL 2026 OFFICIAL POINTS TABLE
             </h3>
             <p className="text-[11px] text-[#94A3B8]">Top 4 Teams qualify for Playoffs</p>
           </div>
         </div>
 
         <span className="text-xs font-bold text-[#10B981] bg-[#10B981]/10 px-2.5 py-1 rounded-full border border-[#10B981]/30">
-          SEASON 18
+          SEASON 19
         </span>
       </div>
 
