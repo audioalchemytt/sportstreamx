@@ -4,7 +4,7 @@ SportStreamX is a **sports streaming web application** designed to deliver live 
 
 ---
 
-#Features
+Features
 - Live Streaming: Watch sports events in real-time with minimal latency.  
 - On-Demand Content: Access replays and highlights anytime.  
 - Responsive Design: Optimized for desktop, tablet, and mobile devices.  
@@ -12,10 +12,10 @@ SportStreamX is a **sports streaming web application** designed to deliver live 
 - User-Friendly Interface: Simple navigation and intuitive controls for all users.  
 
 Tech Stack
-- **Frontend**: React + Next.js (deployed on Vercel)  
-- **Styling**: Tailwind CSS for modern, responsive UI  
-- **Backend/API**: Node.js with streaming API integration  
-- **Deployment**: Vercel for fast, scalable hosting  
+- Frontend: React + Next.js (deployed on Vercel)  
+- Styling: Tailwind CSS for modern, responsive UI  
+- Backend/API: Node.js with streaming API integration  
+- Deployment: Vercel for fast, scalable hosting  
 
 Installation
 Clone the repository and install dependencies:
