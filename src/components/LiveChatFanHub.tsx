@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { Send, Users, Heart, MessageSquare, ThumbsUp, ShieldAlert, Award } from 'lucide-react';
+import { Send, Users, Heart, MessageSquare, ThumbsUp, ShieldAlert, Award, LogIn } from 'lucide-react';
 import { ChatMessage } from '../types';
 import { MOCK_INITIAL_CHAT } from '../data/mockData';
 import { SafeImage } from './SafeImage';
+import { useAuth } from '../context/AuthContext';
 
 interface LiveChatFanHubProps {
   onSendMessage?: (msg: string) => void;
 }
 
 export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
+  const { user, signInWithGoogle } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>(MOCK_INITIAL_CHAT);
   const [inputText, setInputText] = useState('');
   const [selectedTeam, setSelectedTeam] = useState<'CSK' | 'MI'>('CSK');
@@ -21,12 +23,12 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
 
     const newMsg: ChatMessage = {
       id: `user-${Date.now()}`,
-      user: 'You (Fan)',
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80',
+      user: user ? user.displayName || user.email?.split('@')[0] || 'Gmail Fan' : 'Guest Fan',
+      avatar: user?.photoURL || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80',
       message: inputText.trim(),
       time: 'Just now',
       teamSupport: selectedTeam,
-      badge: 'FAN'
+      badge: user ? 'GMAIL VERIFIED' : 'FAN'
     };
 
     setMessages((prev) => [newMsg, ...prev]);
@@ -146,12 +148,25 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
       </div>
 
       {/* Message Composer */}
+      {!user && (
+        <div className="mb-2 p-2 bg-gradient-to-r from-[#EA4335]/15 via-[#FBBC05]/15 to-[#34A853]/15 border border-[#EA4335]/30 rounded-xl flex items-center justify-between text-[11px]">
+          <span className="text-[#E2E8F0] font-medium">Sign in with Gmail to get a verified fan badge</span>
+          <button
+            type="button"
+            onClick={() => signInWithGoogle()}
+            className="px-2.5 py-1 bg-[#EA4335] hover:bg-[#D93025] text-white font-bold rounded-lg text-[10px] transition-all cursor-pointer shrink-0"
+          >
+            Sign in with Gmail
+          </button>
+        </div>
+      )}
+
       <form onSubmit={handleSend} className="flex items-center gap-2">
         <input
           type="text"
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          placeholder={`Chat as ${selectedTeam} supporter...`}
+          placeholder={user ? `Chatting as ${user.displayName || 'Fan'} (${selectedTeam})...` : `Chat as ${selectedTeam} supporter...`}
           className="flex-1 bg-[#0B0E14] border border-[#2A354A] focus:border-[#EAB308] text-xs text-white placeholder-[#64748B] rounded-xl px-3 py-2 outline-none"
         />
         <button
