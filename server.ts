@@ -89,6 +89,26 @@ app.post('/api/user/favorites', requireAuth, async (req: AuthRequest, res) => {
 });
 
 // Get Live Matches & Fixtures
+app.get('/api/sports/cnc3', async (req, res) => {
+  res.json({
+    channel: 'CNC3 Trinidad Television Sports',
+    url: 'https://www.cnc3.co.tt/sports/',
+    country: 'Trinidad & Tobago 🇹🇹',
+    network: 'Guardian Media Limited',
+    region: 'Port of Spain, Caribbean',
+    status: 'ONLINE',
+    featuredTeams: ['Trinidad & Tobago Red Force', 'Secondary Schools Football League (SSFL)', 'Trinbago Knight Riders (TKR)'],
+    currentStream: {
+      matchId: 'cnc3-trinidad-redforce-barbados',
+      title: 'Trinidad & Tobago Red Force vs Barbados Pride - Caribbean Regional',
+      venue: "Hasely Crawford Stadium & Queen's Park Oval, Port of Spain, Trinidad & Tobago",
+      score: 'T&T Red Force 245/4 (62.3 Ovs) vs Barbados Pride 210/10',
+      streamUrl: 'https://www.cnc3.co.tt/sports/',
+      quality: '4K HDR',
+    }
+  });
+});
+
 app.get('/api/sports/360tv', async (req, res) => {
   res.json({
     channel: '360TV Trinidad Stream Network',

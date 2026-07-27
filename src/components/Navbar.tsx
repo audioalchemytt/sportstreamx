@@ -37,7 +37,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [showQualityMenu, setShowQualityMenu] = useState(false);
 
   const sportsList: { id: SportType; label: string; icon: string; liveCount?: number }[] = [
-    { id: 'trinidad_360tv', label: '360TV Trinidad Stream', icon: '🇹🇹', liveCount: 1 },
+    { id: 'cnc3_trinidad', label: 'CNC3 Trinidad Sports', icon: '🇹🇹', liveCount: 1 },
+    { id: 'trinidad_360tv', label: '360TV Trinidad Stream', icon: '📺', liveCount: 1 },
     { id: 'cricket', label: 'IPL 2025 Cricket', icon: '🏏', liveCount: 3 },
     { id: 'football', label: 'Football / Soccer', icon: '⚽', liveCount: 5 },
     { id: 'basketball', label: 'NBA Basketball', icon: '🏀', liveCount: 2 },
