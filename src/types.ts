@@ -153,7 +153,7 @@ export interface MatchDetails {
     label: string; // e.g. "Main Broadcast 4K", "Player Cam (Dhoni ISO)", "Tactical Drone"
     url: string;
     thumbnail: string;
-    quality: '4K HDR' | '1080p60' | '720p';
+    quality: string;
     iframeUrl?: string;
     isExternalWebStream?: boolean;
   }[];

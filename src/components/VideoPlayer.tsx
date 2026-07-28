@@ -52,6 +52,19 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   const currentStream = match.videoStreams[activeStreamIndex] || match.videoStreams[0];
 
+  const getEmbedUrl = () => {
+    if (currentStream.iframeUrl) return currentStream.iframeUrl;
+    const url = currentStream.url || '';
+    if (url.includes('youtube.com/embed/')) return url;
+    const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]+)/);
+    if (ytMatch && ytMatch[1]) {
+      return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1&enablejsapi=1`;
+    }
+    return null;
+  };
+
+  const activeEmbedUrl = getEmbedUrl();
+
   useEffect(() => {
     if (videoRef.current) {
       if (isPlaying) {
@@ -212,9 +225,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               <span className="text-[#10B981] font-mono font-bold hidden sm:inline">CRR: {match.currentRunRate || '9.17'}</span>
             </div>
           </div>
-        ) : currentStream.iframeUrl && showIframe ? (
+        ) : activeEmbedUrl || (currentStream.iframeUrl && showIframe) ? (
           <iframe
-            src={currentStream.iframeUrl}
+            src={activeEmbedUrl || currentStream.iframeUrl}
             title={currentStream.label}
             className="w-full h-full border-0 z-10"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

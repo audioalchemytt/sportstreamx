@@ -183,7 +183,7 @@ export default function App() {
                   : 'bg-[#1A2234] border border-[#2A354A] text-[#94A3B8] hover:text-white'
               }`}
             >
-              🎯 3D Pitch Radar
+              🎯 Pitch Telemetry & Delivery Stats
             </button>
             <button
               onClick={() => setActiveCenterView('stats')}
