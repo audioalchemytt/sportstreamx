@@ -21,7 +21,7 @@ export const LiveTickerBar: React.FC<LiveTickerBarProps> = ({
     <div className="bg-[#0A0D13] border-b border-[#1E2638] text-xs py-2 px-4 overflow-x-auto whitespace-nowrap scrollbar-none flex items-center gap-3">
       {/* Live Badge indicator */}
       <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#EF4444]/15 border border-[#EF4444]/40 text-[#EF4444] rounded-full font-bold uppercase tracking-wider text-[10px] shrink-0">
-        <span className="w-2 h-2 rounded-full bg-[#EF4444] animate-ping" />
+        <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
         <Radio className="w-3 h-3" />
         <span>LIVE STREAMS ({displayMatches.length})</span>
       </div>
@@ -58,7 +58,7 @@ export const LiveTickerBar: React.FC<LiveTickerBarProps> = ({
 
               <span className="text-[10px] text-[#94A3B8] hidden lg:inline truncate max-w-[140px]">{m.statusDetail}</span>
 
-              <Flame className="w-3 h-3 text-[#F97316] animate-pulse shrink-0" />
+              <Flame className="w-3 h-3 text-[#F97316] shrink-0" />
             </button>
           );
         })}

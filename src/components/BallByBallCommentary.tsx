@@ -96,7 +96,7 @@ export const BallByBallCommentaryFeed: React.FC<BallByBallCommentaryProps> = ({
                         : c.event === 'FOUR'
                         ? 'bg-[#38BDF8] text-black'
                         : c.event === 'WICKET'
-                        ? 'bg-[#EF4444] text-white animate-pulse'
+                        ? 'bg-[#EF4444] text-white'
                         : 'bg-[#222D40] text-white'
                     }`}
                   >

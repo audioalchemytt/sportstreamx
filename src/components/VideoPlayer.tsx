@@ -53,13 +53,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const currentStream = match.videoStreams[activeStreamIndex] || match.videoStreams[0];
 
   const getEmbedUrl = () => {
-    if (currentStream.iframeUrl) return currentStream.iframeUrl;
-    const url = currentStream.url || '';
-    if (url.includes('youtube.com/embed/')) return url;
-    const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]+)/);
-    if (ytMatch && ytMatch[1]) {
-      return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1&enablejsapi=1`;
-    }
+    if (currentStream?.iframeUrl) return currentStream.iframeUrl;
     return null;
   };
 
@@ -252,7 +246,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-auto z-20">
             {/* Live Indicator + Quality Badge */}
             <div className="flex items-center gap-2 bg-[#0B0E14]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#222D40]">
-              <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#EF4444] text-white font-extrabold text-[10px] tracking-wider uppercase animate-pulse">
+              <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#EF4444] text-white font-extrabold text-[10px] tracking-wider uppercase">
                 <Radio className="w-3 h-3" />
                 LIVE
               </span>
@@ -434,7 +428,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             onClick={handleCheerClick}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-[#DC2626] to-[#F97316] text-white rounded-lg text-xs font-bold hover:shadow-[0_0_15px_rgba(239,68,68,0.5)] active:scale-95 transition-all cursor-pointer"
           >
-            <Flame className="w-4 h-4 fill-white animate-pulse" />
+            <Flame className="w-4 h-4 fill-white" />
             <span>CHEER STADIUM ({cheerCount})</span>
           </button>
 

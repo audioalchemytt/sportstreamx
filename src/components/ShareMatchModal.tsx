@@ -114,7 +114,7 @@ export const ShareMatchModal: React.FC<ShareMatchModalProps> = ({ isOpen, onClos
             <div>
               <h2 className="text-base font-black text-white flex items-center gap-2">
                 <span>Share Live Match</span>
-                <span className="px-2 py-0.5 rounded-full bg-[#EF4444]/20 border border-[#EF4444]/40 text-[#EF4444] text-[9px] font-extrabold uppercase animate-pulse">
+                <span className="px-2 py-0.5 rounded-full bg-[#EF4444]/20 border border-[#EF4444]/40 text-[#EF4444] text-[9px] font-extrabold uppercase">
                   LIVE
                 </span>
               </h2>

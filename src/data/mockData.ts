@@ -80,14 +80,6 @@ export const MOCK_IPL_MATCH: MatchDetails = {
 
   videoStreams: [
     {
-      id: 'csk-mi-youtube-live',
-      label: 'YouTube Official Live Feed',
-      url: 'https://www.youtube.com/watch?v=YlIJTBSIHi0',
-      iframeUrl: 'https://www.youtube.com/embed/YlIJTBSIHi0?autoplay=1&mute=1',
-      thumbnail: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80',
-      quality: '1080p60 Live',
-    },
-    {
       id: 'csk-mi-stream-main',
       label: 'Main 4K Broadcast Feed',
       url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',

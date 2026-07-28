@@ -61,23 +61,23 @@ export const TeamCrestSvg: React.FC<{ name: string; shortName?: string; color?: 
  * Player Avatar SVG fallback
  */
 export const PlayerAvatarSvg: React.FC<{ name?: string; teamColor?: string; className?: string }> = ({
-  name = 'P',
+  name = 'Player',
   teamColor = '#FACC15',
   className = 'w-10 h-10',
 }) => {
-  const initial = (name[0] || 'P').toUpperCase();
+  const parts = name.trim().split(/\s+/);
+  const initials = parts.length >= 2 
+    ? `${parts[0][0]}${parts[1][0]}`.toUpperCase() 
+    : (name.slice(0, 2) || 'PL').toUpperCase();
 
   return (
-    <div className={`relative rounded-full overflow-hidden flex items-center justify-center bg-slate-900 border-2 shrink-0 ${className}`} style={{ borderColor: teamColor }}>
-      <svg viewBox="0 0 100 100" className="w-full h-full">
-        <circle cx="50" cy="50" r="48" fill="#1E293B" />
-        {/* Player Silhouette / Jersey */}
-        <circle cx="50" cy="38" r="20" fill={teamColor} opacity="0.9" />
-        <path d="M 20 85 C 20 62, 32 58, 50 58 C 68 58, 80 62, 80 85 Z" fill={teamColor} opacity="0.8" />
-        <text x="50" y="44" fontSize="22" fontWeight="900" fill="#000000" textAnchor="middle">
-          {initial}
-        </text>
-      </svg>
+    <div 
+      className={`relative rounded-xl overflow-hidden flex items-center justify-center font-extrabold font-mono text-white bg-[#161D2A] border shrink-0 shadow-sm ${className}`} 
+      style={{ borderColor: teamColor, backgroundColor: '#182030' }}
+    >
+      <span className="text-xs tracking-wider" style={{ color: teamColor }}>
+        {initials}
+      </span>
     </div>
   );
 };

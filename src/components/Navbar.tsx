@@ -81,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="font-extrabold text-xl sm:text-2xl tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#FDE047] via-[#FACC15] to-[#E2E8F0]">
                   X
                 </span>
-                <div className="absolute -top-1 -right-1 w-3.5 h-3.5 border-2 border-[#FACC15] rounded-full animate-pulse" />
+                <div className="absolute -top-1 -right-1 w-3.5 h-3.5 border-2 border-[#FACC15] rounded-full" />
               </div>
             </div>
 
@@ -129,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{s.label}</span>
                 {s.liveCount && (
                   <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                    isActive ? 'bg-black text-[#FACC15]' : 'bg-[#EF4444] text-white animate-pulse'
+                    isActive ? 'bg-black text-[#FACC15]' : 'bg-[#EF4444] text-white'
                   }`}>
                     {s.liveCount} LIVE
                   </span>

@@ -36,7 +36,7 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
               <h2 className="text-base font-extrabold text-white tracking-wide uppercase italic">
                 SPORTSTREAM <span className="text-[#FACC15]">X HUB</span>
               </h2>
-              <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1 animate-pulse">
+              <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
                 <Radio className="w-2.5 h-2.5" />
                 {filteredMatches.length} LIVE STREAMS
               </span>
@@ -167,7 +167,7 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
                   </span>
 
                   <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-extrabold uppercase flex items-center gap-1 shadow-md">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
                     LIVE
                   </span>
                 </div>

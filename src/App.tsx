@@ -3,7 +3,6 @@ import { SportType, MatchDetails, StandingItem } from './types';
 import { MOCK_IPL_MATCH, MOCK_FOOTBALL_MATCH, MOCK_TRINIDAD_360TV_MATCH, MOCK_IPL_STANDINGS, ALL_LIVE_MATCHES } from './data/mockData';
 import { Navbar } from './components/Navbar';
 import { LiveTickerBar } from './components/LiveTickerBar';
-import { VideoPlayer } from './components/VideoPlayer';
 import { CricketPitchRadar } from './components/CricketPitchRadar';
 import { MatchStatsAndCharts } from './components/MatchStatsAndCharts';
 import { BallByBallCommentaryFeed } from './components/BallByBallCommentary';
@@ -12,7 +11,6 @@ import { IplStandingsTable } from './components/IplStandingsTable';
 import { PlayerPerformanceCards } from './components/PlayerPerformanceCards';
 import { HighlightsVault } from './components/HighlightsVault';
 import { AiMatchInsightsModal } from './components/AiMatchInsightsModal';
-import { StreamHubSelector } from './components/StreamHubSelector';
 import { SafeImage } from './components/SafeImage';
 import { UserBadgesModal } from './components/UserBadgesModal';
 import { BadgeUnlockedToast } from './components/BadgeUnlockedToast';
@@ -36,7 +34,7 @@ export default function App() {
   const [isSubscribeModalOpen, setIsSubscribeModalOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [isGmailModalOpen, setIsGmailModalOpen] = useState(false);
-  const [activeCenterView, setActiveCenterView] = useState<'stream' | 'pitch' | 'stats'>('stream');
+  const [activeCenterView, setActiveCenterView] = useState<'pitch' | 'stats'>('pitch');
 
   // Check URL search parameters for shared match ID on load
   useEffect(() => {
@@ -146,7 +144,7 @@ export default function App() {
                     ? '🏏 TATA IPL 2026'
                     : '⚽ EUROPEAN FOOTBALL HUB'}
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-black uppercase animate-pulse">
+                <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-black uppercase">
                   {currentMatch.tournament}
                 </span>
               </div>
@@ -164,16 +162,6 @@ export default function App() {
             >
               <Share2 className="w-3.5 h-3.5 text-[#FACC15]" />
               <span>Share Match</span>
-            </button>
-            <button
-              onClick={() => setActiveCenterView('stream')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                activeCenterView === 'stream'
-                  ? 'bg-[#EAB308] text-black shadow font-extrabold'
-                  : 'bg-[#1A2234] border border-[#2A354A] text-[#94A3B8] hover:text-white'
-              }`}
-            >
-              📹 Video Feed
             </button>
             <button
               onClick={() => setActiveCenterView('pitch')}
@@ -198,24 +186,13 @@ export default function App() {
           </div>
         </div>
 
-        {/* Stage Grid: Left Main Stage (Stream/Pitch) & Right Intelligence Hub */}
+        {/* Stage Grid: Left Main Stage & Right Intelligence Hub */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* Main Center Stage (8 Cols on LG) */}
           <div className="lg:col-span-8 space-y-6">
             
             {/* View Switcher Container */}
-            {activeCenterView === 'stream' && (
-              <VideoPlayer
-                match={currentMatch}
-                onCheer={() => setCheerCount((c) => c + 1)}
-                cheerCount={cheerCount}
-                activeStreamIndex={activeStreamIndex}
-                setActiveStreamIndex={setActiveStreamIndex}
-                onShareMatch={() => setIsShareModalOpen(true)}
-              />
-            )}
-
             {activeCenterView === 'pitch' && (
               <CricketPitchRadar match={currentMatch} />
             )}
@@ -223,13 +200,6 @@ export default function App() {
             {activeCenterView === 'stats' && (
               <MatchStatsAndCharts match={currentMatch} />
             )}
-
-            {/* Stream Hub Selector (Cricket & Football Streams Switcher) */}
-            <StreamHubSelector
-              matches={ALL_LIVE_MATCHES}
-              currentMatch={currentMatch}
-              onSelectMatch={handleSelectMatch}
-            />
 
             {/* Current Pitch Batsmen & Squads */}
             <PlayerPerformanceCards match={currentMatch} />
