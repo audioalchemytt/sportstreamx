@@ -4,12 +4,16 @@ import { ChatMessage } from '../types';
 import { MOCK_INITIAL_CHAT } from '../data/mockData';
 import { SafeImage } from './SafeImage';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 interface LiveChatFanHubProps {
   onSendMessage?: (msg: string) => void;
 }
 
 export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const { user, userStats, earnedBadges, signInWithGoogle, notifyChatMessageSent } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>(MOCK_INITIAL_CHAT);
   const [inputText, setInputText] = useState('');
@@ -53,10 +57,14 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
   };
 
   return (
-    <div className="bg-[#121722] border border-[#222D40] rounded-2xl p-4 shadow-xl text-white flex flex-col h-full">
+    <div className={`border rounded-2xl p-4 shadow-sm flex flex-col h-full transition-colors ${
+      isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-[#121722] border-[#222D40] text-white shadow-xl'
+    }`}>
       
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#222D40] pb-3 mb-3">
+      <div className={`flex items-center justify-between border-b pb-3 mb-3 ${
+        isLight ? 'border-slate-200' : 'border-[#222D40]'
+      }`}>
         <div className="flex items-center gap-2">
           <Users className="w-5 h-5 text-[#38BDF8]" />
           <div>

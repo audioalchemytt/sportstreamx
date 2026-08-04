@@ -2,27 +2,37 @@ import React from 'react';
 import { Trophy, TrendingUp, ShieldCheck } from 'lucide-react';
 import { StandingItem } from '../types';
 import { SafeImage } from './SafeImage';
+import { useTheme } from '../context/ThemeContext';
 
 interface IplStandingsTableProps {
   standings: StandingItem[];
 }
 
 export const IplStandingsTable: React.FC<IplStandingsTableProps> = ({ standings }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   return (
-    <div className="bg-[#121722] border border-[#222D40] rounded-2xl p-4 shadow-xl text-white">
+    <div className={`border rounded-2xl p-4 shadow-sm transition-colors ${
+      isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-[#121722] border-[#222D40] text-white shadow-xl'
+    }`}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#222D40] pb-3 mb-4">
+      <div className={`flex items-center justify-between border-b pb-3 mb-4 ${
+        isLight ? 'border-slate-200' : 'border-[#222D40]'
+      }`}>
         <div className="flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-[#FACC15]" />
+          <Trophy className={`w-5 h-5 ${isLight ? 'text-blue-600' : 'text-[#FACC15]'}`} />
           <div>
-            <h3 className="font-extrabold text-sm uppercase text-white tracking-wide">
+            <h3 className={`font-extrabold text-sm uppercase tracking-wide ${isLight ? 'text-slate-900' : 'text-white'}`}>
               IPL 2026 OFFICIAL POINTS TABLE
             </h3>
-            <p className="text-[11px] text-[#94A3B8]">Top 4 Teams qualify for Playoffs</p>
+            <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-[#94A3B8]'}`}>Top 4 Teams qualify for Playoffs</p>
           </div>
         </div>
 
-        <span className="text-xs font-bold text-[#10B981] bg-[#10B981]/10 px-2.5 py-1 rounded-full border border-[#10B981]/30">
+        <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${
+          isLight ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-[#10B981] bg-[#10B981]/10 border-[#10B981]/30'
+        }`}>
           SEASON 19
         </span>
       </div>
@@ -31,7 +41,9 @@ export const IplStandingsTable: React.FC<IplStandingsTableProps> = ({ standings 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-[#222D40] text-[#64748B] font-extrabold uppercase text-[10px] tracking-wider">
+            <tr className={`border-b font-extrabold uppercase text-[10px] tracking-wider ${
+              isLight ? 'border-slate-200 text-slate-500 bg-slate-50' : 'border-[#222D40] text-[#64748B]'
+            }`}>
               <th className="py-2.5 px-3">POS</th>
               <th className="py-2.5 px-3">TEAM</th>
               <th className="py-2.5 px-3 text-center">P</th>
@@ -42,27 +54,31 @@ export const IplStandingsTable: React.FC<IplStandingsTableProps> = ({ standings 
               <th className="py-2.5 px-3 text-center">FORM</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#1C2536]">
+          <tbody className={`divide-y ${isLight ? 'divide-slate-100' : 'divide-[#1C2536]'}`}>
             {standings.map((item) => {
               const isPlayoffZone = item.pos <= 4;
               return (
                 <tr
                   key={item.team.id}
-                  className={`hover:bg-[#182133] transition-colors ${
-                    isPlayoffZone ? 'bg-[#121927]/60' : ''
+                  className={`transition-colors ${
+                    isLight 
+                      ? isPlayoffZone ? 'bg-blue-50/50 hover:bg-blue-50' : 'hover:bg-slate-50'
+                      : isPlayoffZone ? 'bg-[#121927]/60 hover:bg-[#182133]' : 'hover:bg-[#182133]'
                   }`}
                 >
                   <td className="py-3 px-3 font-mono font-bold text-center">
                     <span
                       className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${
-                        isPlayoffZone ? 'bg-[#FACC15] text-black shadow' : 'bg-[#1E2738] text-[#94A3B8]'
+                        isPlayoffZone 
+                          ? isLight ? 'bg-blue-600 text-white' : 'bg-[#FACC15] text-black shadow' 
+                          : isLight ? 'bg-slate-200 text-slate-600' : 'bg-[#1E2738] text-[#94A3B8]'
                       }`}
                     >
                       {item.pos}
                     </span>
                   </td>
 
-                  <td className="py-3 px-3 font-bold text-white">
+                  <td className={`py-3 px-3 font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
                     <div className="flex items-center gap-2.5">
                       <SafeImage
                         src={item.team.logo}
@@ -74,19 +90,19 @@ export const IplStandingsTable: React.FC<IplStandingsTableProps> = ({ standings 
                         className="w-6 h-6 rounded-md object-contain shrink-0"
                       />
                       <span>{item.team.name}</span>
-                      <span className="text-[10px] text-[#94A3B8] font-mono">({item.team.shortName})</span>
+                      <span className={`text-[10px] font-mono ${isLight ? 'text-slate-400' : 'text-[#94A3B8]'}`}>({item.team.shortName})</span>
                     </div>
                   </td>
 
-                  <td className="py-3 px-3 font-mono text-center text-[#CBD5E1]">{item.played}</td>
+                  <td className={`py-3 px-3 font-mono text-center ${isLight ? 'text-slate-700' : 'text-[#CBD5E1]'}`}>{item.played}</td>
                   <td className="py-3 px-3 font-mono text-center text-[#10B981] font-bold">{item.won}</td>
                   <td className="py-3 px-3 font-mono text-center text-[#EF4444]">{item.lost}</td>
                   
-                  <td className="py-3 px-3 font-mono text-center font-black text-[#FDE047] text-sm">
+                  <td className={`py-3 px-3 font-mono text-center font-black text-sm ${isLight ? 'text-blue-700' : 'text-[#FDE047]'}`}>
                     {item.points}
                   </td>
 
-                  <td className="py-3 px-3 font-mono text-center text-xs font-bold text-[#38BDF8]">
+                  <td className={`py-3 px-3 font-mono text-center text-xs font-bold ${isLight ? 'text-blue-600' : 'text-[#38BDF8]'}`}>
                     {item.netRunRateOrGoalDiff}
                   </td>
 
@@ -114,4 +130,5 @@ export const IplStandingsTable: React.FC<IplStandingsTableProps> = ({ standings 
     </div>
   );
 };
+
 

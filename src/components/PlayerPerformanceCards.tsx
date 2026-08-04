@@ -2,32 +2,42 @@ import React, { useState } from 'react';
 import { User, Flame, Zap, Award, Shield } from 'lucide-react';
 import { MatchDetails, Player } from '../types';
 import { SafeImage } from './SafeImage';
+import { useTheme } from '../context/ThemeContext';
 
 interface PlayerPerformanceCardsProps {
   match: MatchDetails;
 }
 
 export const PlayerPerformanceCards: React.FC<PlayerPerformanceCardsProps> = ({ match }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const [activeTeamTab, setActiveTeamTab] = useState<'team1' | 'team2'>('team1');
 
   const currentTeam = activeTeamTab === 'team1' ? match.team1 : match.team2;
   const currentLineup = activeTeamTab === 'team1' ? match.lineups.team1 : match.lineups.team2;
 
   return (
-    <div className="bg-[#121722] border border-[#222D40] rounded-2xl p-4 shadow-xl text-white space-y-4">
+    <div className={`border rounded-2xl p-4 shadow-sm space-y-4 transition-colors ${
+      isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-[#121722] border-[#222D40] text-white shadow-xl'
+    }`}>
       {/* Header & Current On-Field Performers */}
-      <div className="flex items-center justify-between border-b border-[#222D40] pb-3">
+      <div className={`flex items-center justify-between border-b pb-3 ${
+        isLight ? 'border-slate-200' : 'border-[#222D40]'
+      }`}>
         <div className="flex items-center gap-2">
-          <User className="w-5 h-5 text-[#FACC15]" />
+          <User className={`w-5 h-5 ${isLight ? 'text-blue-600' : 'text-[#FACC15]'}`} />
           <div>
-            <h3 className="font-extrabold text-sm uppercase text-white tracking-wide">
+            <h3 className={`font-extrabold text-sm uppercase tracking-wide ${isLight ? 'text-slate-900' : 'text-white'}`}>
               BATSMEN & BOWLER ON PITCH
             </h3>
-            <p className="text-[11px] text-[#94A3B8]">Real-time player stats & strike rates</p>
+            <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-[#94A3B8]'}`}>Real-time player stats & strike rates</p>
           </div>
         </div>
 
-        <span className="text-xs font-bold text-[#FACC15] bg-[#FACC15]/10 px-2.5 py-1 rounded-full border border-[#FACC15]/30">
+        <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${
+          isLight ? 'text-blue-700 bg-blue-50 border-blue-200' : 'text-[#FACC15] bg-[#FACC15]/10 border-[#FACC15]/30'
+        }`}>
           CREASE ACTION
         </span>
       </div>
@@ -37,10 +47,14 @@ export const PlayerPerformanceCards: React.FC<PlayerPerformanceCardsProps> = ({ 
         {match.currentBatsmen?.map((batsman) => (
           <div
             key={batsman.id}
-            className="bg-[#0B0E14] border border-[#1E2738] rounded-xl p-3 flex items-center gap-3 relative overflow-hidden"
+            className={`border rounded-xl p-3 flex items-center gap-3 relative overflow-hidden ${
+              isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#0B0E14] border-[#1E2738]'
+            }`}
           >
             {batsman.isBatting && (
-              <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-[#EAB308] text-black font-extrabold text-[9px]">
+              <div className={`absolute top-2 right-2 px-1.5 py-0.5 rounded font-extrabold text-[9px] ${
+                isLight ? 'bg-blue-600 text-white' : 'bg-[#EAB308] text-black'
+              }`}>
                 ON STRIKE 🏏
               </div>
             )}
@@ -50,14 +64,16 @@ export const PlayerPerformanceCards: React.FC<PlayerPerformanceCardsProps> = ({ 
               alt={batsman.name}
               fallbackType="player"
               teamColor={match.team1.color}
-              className="w-12 h-12 rounded-full object-cover border-2 border-[#FACC15] shrink-0"
+              className={`w-12 h-12 rounded-full object-cover border-2 shrink-0 ${
+                isLight ? 'border-blue-600' : 'border-[#FACC15]'
+              }`}
             />
 
             <div className="flex-1">
-              <div className="text-xs font-bold text-white flex items-center gap-1">
+              <div className={`text-xs font-bold flex items-center gap-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>
                 {batsman.name}
               </div>
-              <div className="text-[10px] text-[#94A3B8]">{batsman.role}</div>
+              <div className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-[#94A3B8]'}`}>{batsman.role}</div>
 
               <div className="flex items-center gap-3 mt-1 font-mono text-xs">
                 <span className="text-base font-black text-[#FDE047]">

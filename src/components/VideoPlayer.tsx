@@ -54,6 +54,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   const getEmbedUrl = () => {
     if (currentStream?.iframeUrl) return currentStream.iframeUrl;
+    if (currentStream?.youtubeUrl) return 'https://www.youtube.com/embed/live_stream?channel=UC8o9T1MOn8dJ_N94pI4xG7w';
+    if (currentStream?.url && currentStream.url.includes('youtube.com')) {
+      return 'https://www.youtube.com/embed/live_stream?channel=UC8o9T1MOn8dJ_N94pI4xG7w';
+    }
     return null;
   };
 
@@ -395,7 +399,19 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             );
           })}
 
-          {currentStream.iframeUrl && (
+          {(currentStream.youtubeUrl || currentStream.url?.includes('youtube.com') || currentStream.label.includes('CPL') || currentStream.label.includes('YouTube')) && (
+            <a
+              href={currentStream.youtubeUrl || 'https://www.youtube.com/c/officialcplt20'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#FF0000] hover:bg-[#DC2626] text-white rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer shadow-[0_0_12px_rgba(255,0,0,0.4)]"
+            >
+              <span>🔴 Open Official CPL T20 YouTube (@officialcplt20)</span>
+              <Share2 className="w-3.5 h-3.5" />
+            </a>
+          )}
+
+          {currentStream.iframeUrl && currentStream.iframeUrl.includes('360tv') && (
             <a
               href={currentStream.iframeUrl}
               target="_blank"

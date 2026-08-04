@@ -1,4 +1,4 @@
-export type SportType = 'cricket' | 'football' | 'tennis' | 'trinidad_360tv';
+export type SportType = 'cricket' | 'football' | 'tennis' | 'trinidad_360tv' | 'livesoccertv';
 
 export type MatchStatus = 'LIVE' | 'UPCOMING' | 'FINISHED' | 'INNINGS_BREAK' | 'HALFTIME';
 
@@ -155,6 +155,7 @@ export interface MatchDetails {
     thumbnail: string;
     quality: string;
     iframeUrl?: string;
+    youtubeUrl?: string;
     isExternalWebStream?: boolean;
   }[];
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MessageSquare, Flame, Filter, Zap, ChevronDown, Sparkles } from 'lucide-react';
 import { BallByBallCommentary, MatchDetails } from '../types';
+import { useTheme } from '../context/ThemeContext';
 
 interface BallByBallCommentaryProps {
   match: MatchDetails;
@@ -11,6 +12,9 @@ export const BallByBallCommentaryFeed: React.FC<BallByBallCommentaryProps> = ({
   match,
   onOpenAiSummary,
 }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const [filter, setFilter] = useState<'ALL' | 'BOUNDARIES' | 'WICKETS' | 'KEYS'>('ALL');
 
   const filteredCommentary = match.commentary.filter((item) => {
@@ -21,23 +25,31 @@ export const BallByBallCommentaryFeed: React.FC<BallByBallCommentaryProps> = ({
   });
 
   return (
-    <div className="bg-[#121722] border border-[#222D40] rounded-2xl p-4 shadow-xl text-white flex flex-col h-full">
+    <div className={`border rounded-2xl p-4 shadow-sm flex flex-col h-full transition-colors ${
+      isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-[#121722] border-[#222D40] text-white shadow-xl'
+    }`}>
       {/* Header & Filter */}
-      <div className="flex items-center justify-between border-b border-[#222D40] pb-3 mb-3">
+      <div className={`flex items-center justify-between border-b pb-3 mb-3 ${
+        isLight ? 'border-slate-200' : 'border-[#222D40]'
+      }`}>
         <div className="flex items-center gap-2">
-          <MessageSquare className="w-5 h-5 text-[#FACC15]" />
+          <MessageSquare className={`w-5 h-5 ${isLight ? 'text-blue-600' : 'text-[#FACC15]'}`} />
           <div>
-            <h3 className="font-extrabold text-sm uppercase text-white tracking-wide">
+            <h3 className={`font-extrabold text-sm uppercase tracking-wide ${isLight ? 'text-slate-900' : 'text-white'}`}>
               BALL-BY-BALL COMMENTARY
             </h3>
-            <p className="text-[11px] text-[#94A3B8]">Live stadium commentary feed</p>
+            <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-[#94A3B8]'}`}>Live stadium commentary feed</p>
           </div>
         </div>
 
         {/* AI Tactical Recap Trigger */}
         <button
           onClick={onOpenAiSummary}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#3B82F6]/20 border border-[#3B82F6]/40 hover:border-[#3B82F6] text-xs font-bold text-[#60A5FA] transition-all cursor-pointer"
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer ${
+            isLight
+              ? 'bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100'
+              : 'bg-[#3B82F6]/20 border-[#3B82F6]/40 hover:border-[#3B82F6] text-[#60A5FA]'
+          }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>AI Over Recap</span>
@@ -57,8 +69,12 @@ export const BallByBallCommentaryFeed: React.FC<BallByBallCommentaryProps> = ({
             onClick={() => setFilter(f.id as any)}
             className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
               filter === f.id
-                ? 'bg-[#EAB308] text-black font-extrabold shadow'
-                : 'bg-[#1A2234] border border-[#2A354A] text-[#94A3B8] hover:text-white'
+                ? isLight
+                  ? 'bg-blue-600 text-white font-extrabold shadow'
+                  : 'bg-[#EAB308] text-black font-extrabold shadow'
+                : isLight
+                  ? 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  : 'bg-[#1A2234] text-[#94A3B8] hover:text-white'
             }`}
           >
             {f.label}
@@ -77,15 +93,17 @@ export const BallByBallCommentaryFeed: React.FC<BallByBallCommentaryProps> = ({
               key={c.id}
               className={`p-3 rounded-xl border transition-all ${
                 isWicket
-                  ? 'bg-[#EF4444]/10 border-[#EF4444]/40'
+                  ? isLight ? 'bg-red-50 border-red-200 text-slate-900' : 'bg-[#EF4444]/10 border-[#EF4444]/40 text-white'
                   : isBoundary
-                  ? 'bg-[#EAB308]/10 border-[#EAB308]/40'
-                  : 'bg-[#0B0E14] border-[#1E2738]'
+                  ? isLight ? 'bg-amber-50 border-amber-200 text-slate-900' : 'bg-[#EAB308]/10 border-[#EAB308]/40 text-white'
+                  : isLight ? 'bg-slate-50 border-slate-200 text-slate-900' : 'bg-[#0B0E14] border-[#1E2738] text-white'
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-black px-2 py-0.5 rounded bg-[#1E2738] text-[#FDE047]">
+                  <span className={`font-mono text-xs font-black px-2 py-0.5 rounded ${
+                    isLight ? 'bg-blue-100 text-blue-800' : 'bg-[#1E2738] text-[#FDE047]'
+                  }`}>
                     {c.overOrMinute} OVS
                   </span>
 

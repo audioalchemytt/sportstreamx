@@ -16,12 +16,16 @@ import {
   CircleDot
 } from 'lucide-react';
 import { MatchDetails } from '../types';
+import { useTheme } from '../context/ThemeContext';
 
 interface CricketPitchRadarProps {
   match: MatchDetails;
 }
 
 export const CricketPitchRadar: React.FC<CricketPitchRadarProps> = ({ match }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const [activeTab, setActiveTab] = useState<'lengths' | 'wagon' | 'seam' | 'heatmap'>('lengths');
   const [selectedBallIndex, setSelectedBallIndex] = useState(0);
 
@@ -60,31 +64,45 @@ export const CricketPitchRadar: React.FC<CricketPitchRadarProps> = ({ match }) =
   ];
 
   return (
-    <div className="bg-[#121722] border border-[#222D40] rounded-2xl p-4 shadow-xl text-white space-y-4">
+    <div className={`border rounded-2xl p-4 shadow-sm space-y-4 transition-colors ${
+      isLight ? 'bg-white border-slate-200 text-slate-900' : 'bg-[#121722] border-[#222D40] text-white shadow-xl'
+    }`}>
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#222D40] pb-3">
+      <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3 ${
+        isLight ? 'border-slate-200' : 'border-[#222D40]'
+      }`}>
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 text-[#FACC15]">
+          <div className={`p-2 rounded-xl border ${
+            isLight ? 'bg-blue-50 border-blue-200 text-blue-600' : 'bg-[#FACC15]/10 border-[#FACC15]/30 text-[#FACC15]'
+          }`}>
             <Gauge className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-extrabold text-sm uppercase text-white tracking-wide flex items-center gap-2">
+            <h3 className={`font-extrabold text-sm uppercase tracking-wide flex items-center gap-2 ${
+              isLight ? 'text-slate-900' : 'text-white'
+            }`}>
               <span>PITCH STATS & DELIVERY TELEMETRY</span>
-              <span className="text-[10px] bg-[#10B981]/20 border border-[#10B981]/40 text-[#34D399] px-2 py-0.5 rounded-full font-mono font-bold">
+              <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold border ${
+                isLight ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-[#10B981]/20 border-[#10B981]/40 text-[#34D399]'
+              }`}>
                 HIGH DENSITY DATA
               </span>
             </h3>
-            <p className="text-[11px] text-[#94A3B8]">Comprehensive length analysis, seam movement & directional scoring stats</p>
+            <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-[#94A3B8]'}`}>Comprehensive length analysis, seam movement & directional scoring stats</p>
           </div>
         </div>
 
         {/* Analytics Mode Switchers */}
-        <div className="flex items-center gap-1 bg-[#0B0E14] p-1 rounded-xl border border-[#222D40] overflow-x-auto scrollbar-none">
+        <div className={`flex items-center gap-1 p-1 rounded-xl border overflow-x-auto scrollbar-none ${
+          isLight ? 'bg-slate-100 border-slate-200' : 'bg-[#0B0E14] border-[#222D40]'
+        }`}>
           <button
             onClick={() => setActiveTab('lengths')}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
-              activeTab === 'lengths' ? 'bg-[#FACC15] text-black shadow' : 'text-[#94A3B8] hover:text-white'
+              activeTab === 'lengths' 
+                ? isLight ? 'bg-blue-600 text-white shadow' : 'bg-[#FACC15] text-black shadow' 
+                : isLight ? 'text-slate-600 hover:text-slate-900' : 'text-[#94A3B8] hover:text-white'
             }`}
           >
             Length Matrix
@@ -92,7 +110,9 @@ export const CricketPitchRadar: React.FC<CricketPitchRadarProps> = ({ match }) =
           <button
             onClick={() => setActiveTab('wagon')}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
-              activeTab === 'wagon' ? 'bg-[#FACC15] text-black shadow' : 'text-[#94A3B8] hover:text-white'
+              activeTab === 'wagon' 
+                ? isLight ? 'bg-blue-600 text-white shadow' : 'bg-[#FACC15] text-black shadow' 
+                : isLight ? 'text-slate-600 hover:text-slate-900' : 'text-[#94A3B8] hover:text-white'
             }`}
           >
             Wagon Sectors
@@ -100,7 +120,9 @@ export const CricketPitchRadar: React.FC<CricketPitchRadarProps> = ({ match }) =
           <button
             onClick={() => setActiveTab('heatmap')}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
-              activeTab === 'heatmap' ? 'bg-[#FACC15] text-black shadow' : 'text-[#94A3B8] hover:text-white'
+              activeTab === 'heatmap' 
+                ? isLight ? 'bg-blue-600 text-white shadow' : 'bg-[#FACC15] text-black shadow' 
+                : isLight ? 'text-slate-600 hover:text-slate-900' : 'text-[#94A3B8] hover:text-white'
             }`}
           >
             Stump Line Stats
@@ -108,7 +130,9 @@ export const CricketPitchRadar: React.FC<CricketPitchRadarProps> = ({ match }) =
           <button
             onClick={() => setActiveTab('seam')}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
-              activeTab === 'seam' ? 'bg-[#FACC15] text-black shadow' : 'text-[#94A3B8] hover:text-white'
+              activeTab === 'seam' 
+                ? isLight ? 'bg-blue-600 text-white shadow' : 'bg-[#FACC15] text-black shadow' 
+                : isLight ? 'text-slate-600 hover:text-slate-900' : 'text-[#94A3B8] hover:text-white'
             }`}
           >
             Seam & Telemetry

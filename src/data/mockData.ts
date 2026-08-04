@@ -80,6 +80,16 @@ export const MOCK_IPL_MATCH: MatchDetails = {
 
   videoStreams: [
     {
+      id: 'cpl-youtube-official-feed',
+      label: '🔴 CPL T20 Official YouTube Channel (@officialcplt20)',
+      url: 'https://www.youtube.com/c/officialcplt20',
+      thumbnail: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80',
+      quality: '4K HDR LIVE',
+      iframeUrl: 'https://www.youtube.com/embed/live_stream?channel=UC8o9T1MOn8dJ_N94pI4xG7w',
+      youtubeUrl: 'https://www.youtube.com/c/officialcplt20',
+      isExternalWebStream: true,
+    },
+    {
       id: 'csk-mi-stream-main',
       label: 'Main 4K Broadcast Feed',
       url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
@@ -881,6 +891,16 @@ export const MOCK_TRINIDAD_360TV_MATCH: MatchDetails = {
 
   videoStreams: [
     {
+      id: 'cpl-youtube-live-official',
+      label: '🔴 Official CPL T20 YouTube Live Channel (@officialcplt20)',
+      url: 'https://www.youtube.com/c/officialcplt20',
+      thumbnail: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80',
+      quality: '4K HDR LIVE',
+      iframeUrl: 'https://www.youtube.com/embed/live_stream?channel=UC8o9T1MOn8dJ_N94pI4xG7w',
+      youtubeUrl: 'https://www.youtube.com/c/officialcplt20',
+      isExternalWebStream: true,
+    },
+    {
       id: '360tv-trinidad-main',
       label: '360TV Trinidad Stream (360tv.vercel.app)',
       url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
@@ -918,7 +938,7 @@ export const MOCK_TRINIDAD_360TV_MATCH: MatchDetails = {
       overOrMinute: '17.6',
       event: 'SIX',
       runsOrGoal: 6,
-      text: "POORAN DISPATCHES IT OUT OF QUEEN'S PARK OVAL! 360TV Trinidad live stream erupts as Nicholas Pooran hits an 88-meter monster six into the Trini stands! Live on 360tv.vercel.app!",
+      text: "POORAN DISPATCHES IT OUT OF QUEEN'S PARK OVAL! 360TV Trinidad live stream erupts as Nicholas Pooran hits an 88-meter monster six into the Trini stands! Streaming live on 360tv.vercel.app & official CPL T20 YouTube (@officialcplt20)!",
       bowlerOrPlayer: 'Nicholas Pooran',
       timestamp: 'Just now',
       isKeyMoment: true,
@@ -939,8 +959,142 @@ export const MOCK_TRINIDAD_360TV_MATCH: MatchDetails = {
   viewersCount: 2850000
 };
 
+// --- HERO CPL T20 YOUTUBE LIVE MATCH ---
+export const MOCK_CPL_YOUTUBE_MATCH: MatchDetails = {
+  id: 'cpl-t20-youtube-official',
+  sport: 'cricket',
+  tournament: 'HERO CPL T20 2026 • OFFICIAL YOUTUBE LIVE',
+  venue: 'Kensington Oval, Bridgetown, Barbados 🇧🇧',
+  status: 'LIVE',
+  statusDetail: 'Barbados Royals vs Saint Lucia Kings • Official YouTube Stream (@officialcplt20)',
+  
+  team1: {
+    id: 'br',
+    name: 'Barbados Royals',
+    shortName: 'BR',
+    logo: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=120&q=80',
+    color: '#2563EB',
+    secondaryColor: '#EC4899',
+  },
+  team2: {
+    id: 'slk',
+    name: 'Saint Lucia Kings',
+    shortName: 'SLK',
+    logo: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=120&q=80',
+    color: '#38BDF8',
+    secondaryColor: '#DC2626',
+  },
+
+  team1Score: '162/5 (17.4 Ovs)',
+  team2Score: '175/7 (20.0 Ovs)',
+  targetScore: '176',
+  currentRunRate: 9.17,
+  requiredRunRate: 5.25,
+
+  winProbability: {
+    team1: 82,
+    team2: 18,
+  },
+
+  currentBatsmen: [
+    {
+      id: 'p-mayers',
+      name: 'Kyle Mayers',
+      role: 'All-Rounder',
+      runs: 64,
+      balls: 31,
+      fours: 4,
+      sixes: 5,
+      strikeRate: 206.4,
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80',
+      isBatting: true,
+    },
+    {
+      id: 'p-holder',
+      name: 'Jason Holder',
+      role: 'All-Rounder',
+      runs: 22,
+      balls: 12,
+      fours: 1,
+      sixes: 2,
+      strikeRate: 183.3,
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80',
+      isBatting: false,
+    }
+  ],
+
+  currentBowler: {
+    id: 'p-joseph',
+    name: 'Alzarri Joseph',
+    role: 'Bowler',
+    wickets: 2,
+    overs: '3.4',
+    runs: 31,
+    economy: 8.45,
+    avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&q=80',
+    isBowling: true,
+  },
+
+  recentBalls: ['6', '1', '4', '6', '2', 'W'],
+
+  videoStreams: [
+    {
+      id: 'cpl-yt-feed-main',
+      label: '🔴 CPL T20 YouTube Live Stream (youtube.com/c/officialcplt20)',
+      url: 'https://www.youtube.com/c/officialcplt20',
+      thumbnail: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80',
+      quality: '4K HDR LIVE',
+      iframeUrl: 'https://www.youtube.com/embed/live_stream?channel=UC8o9T1MOn8dJ_N94pI4xG7w',
+      youtubeUrl: 'https://www.youtube.com/c/officialcplt20',
+      isExternalWebStream: true,
+    },
+    {
+      id: 'cpl-yt-feed-alt',
+      label: 'Official CPL T20 YouTube Channel (@officialcplt20)',
+      url: 'https://www.youtube.com/c/officialcplt20',
+      thumbnail: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
+      quality: '1080p60',
+      iframeUrl: 'https://www.youtube.com/embed/live_stream?channel=UC8o9T1MOn8dJ_N94pI4xG7w',
+      youtubeUrl: 'https://www.youtube.com/c/officialcplt20',
+      isExternalWebStream: true,
+    }
+  ],
+
+  winProbHistory: [
+    { time: '0 Ov', team1Prob: 50, team2Prob: 50 },
+    { time: '10 Ov', team1Prob: 60, team2Prob: 40, eventLabel: 'Mayers 50' },
+    { time: '17 Ov', team1Prob: 82, team2Prob: 18, eventLabel: '2x Sixes' },
+  ],
+
+  commentary: [
+    {
+      id: 'cpl-yt-1',
+      overOrMinute: '17.4',
+      event: 'SIX',
+      runsOrGoal: 6,
+      text: 'MASSIVE SIX! Kyle Mayers launches Alzarri Joseph high over long-on! Streaming live on the official CPL T20 YouTube channel (@officialcplt20)!',
+      bowlerOrPlayer: 'Kyle Mayers',
+      timestamp: '1 min ago',
+      isKeyMoment: true,
+    }
+  ],
+
+  lineups: {
+    team1: [
+      { id: 'br-mayers', name: 'Kyle Mayers', role: 'All-Rounder', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80' },
+      { id: 'br-holder', name: 'Jason Holder', role: 'All-Rounder', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80' }
+    ],
+    team2: [
+      { id: 'slk-joseph', name: 'Alzarri Joseph', role: 'Bowler', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&q=80' }
+    ]
+  },
+
+  viewersCount: 3120000
+};
+
 // ARRAY OF ALL LIVE MATCHES FOR EASY FILTERING
 export const ALL_LIVE_MATCHES: MatchDetails[] = [
+  MOCK_CPL_YOUTUBE_MATCH,
   MOCK_TRINIDAD_360TV_MATCH,
   MOCK_IPL_MATCH,
   MOCK_CRICKET_RCB_KKR,

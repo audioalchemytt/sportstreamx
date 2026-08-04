@@ -102,34 +102,68 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
 
       </div>
 
-      {/* 360TV Trinidad Connection Banner */}
-      <div className="bg-gradient-to-r from-[#0284C7]/20 via-[#0B0E14] to-[#DC2626]/20 border border-[#0284C7]/40 p-3.5 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0284C7] text-white font-extrabold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(2,132,199,0.5)] shrink-0">
-            📺
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black text-[#FACC15] uppercase tracking-wider">360TV TRINIDAD STREAM NETWORK</span>
-              <span className="px-2 py-0.5 rounded bg-[#10B981]/20 border border-[#10B981]/40 text-[#34D399] text-[10px] font-bold uppercase">
-                ACTIVE
-              </span>
+      {/* CPL T20 Official YouTube & 360TV Trinidad Connection Banners */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {/* CPL T20 YouTube Banner */}
+        <div className="bg-gradient-to-r from-[#FF0000]/20 via-[#0B0E14] to-[#DC2626]/20 border border-[#FF0000]/40 p-3.5 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#FF0000] text-white font-extrabold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(255,0,0,0.5)] shrink-0">
+              ▶️
             </div>
-            <p className="text-xs text-[#CBD5E1] mt-0.5">
-              Live broadcast stream from <span className="text-[#38BDF8] font-bold">360tv.vercel.app</span> — Trinbago Knight Riders, CPL T20 & Caribbean live streams!
-            </p>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-black text-[#FACC15] uppercase tracking-wider">OFFICIAL CPL T20 YOUTUBE LIVE</span>
+                <span className="px-2 py-0.5 rounded bg-[#EF4444]/20 border border-[#EF4444]/40 text-[#F87171] text-[10px] font-bold uppercase flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] animate-ping" />
+                  YOUTUBE
+                </span>
+              </div>
+              <p className="text-xs text-[#CBD5E1] mt-0.5">
+                Official Hero CPL T20 stream channel <span className="text-[#FF4D4D] font-bold">@officialcplt20</span> (youtube.com/c/officialcplt20)
+              </p>
+            </div>
           </div>
+
+          <a
+            href="https://www.youtube.com/c/officialcplt20"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-1.5 bg-gradient-to-r from-[#FF0000] to-[#DC2626] hover:from-[#FF4D4D] hover:to-[#B91C1C] text-white rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 shadow-[0_0_12px_rgba(255,0,0,0.4)]"
+          >
+            <span>Watch on YouTube</span>
+            <Zap className="w-3.5 h-3.5 text-[#FACC15] fill-[#FACC15]" />
+          </a>
         </div>
 
-        <a
-          href="https://360tv.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-3.5 py-1.5 bg-gradient-to-r from-[#0284C7] to-[#0369A1] hover:from-[#38BDF8] hover:to-[#0284C7] text-white rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 shadow-[0_0_12px_rgba(2,132,199,0.4)]"
-        >
-          <span>Launch 360TV</span>
-          <Zap className="w-3.5 h-3.5 text-[#FACC15] fill-[#FACC15]" />
-        </a>
+        {/* 360TV Trinidad Connection Banner */}
+        <div className="bg-gradient-to-r from-[#0284C7]/20 via-[#0B0E14] to-[#DC2626]/20 border border-[#0284C7]/40 p-3.5 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#0284C7] text-white font-extrabold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(2,132,199,0.5)] shrink-0">
+              📺
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-black text-[#FACC15] uppercase tracking-wider">360TV TRINIDAD STREAM NETWORK</span>
+                <span className="px-2 py-0.5 rounded bg-[#10B981]/20 border border-[#10B981]/40 text-[#34D399] text-[10px] font-bold uppercase">
+                  ACTIVE
+                </span>
+              </div>
+              <p className="text-xs text-[#CBD5E1] mt-0.5">
+                Live broadcast stream from <span className="text-[#38BDF8] font-bold">360tv.vercel.app</span> — Trinbago Knight Riders & CPL T20!
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://360tv.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-1.5 bg-gradient-to-r from-[#0284C7] to-[#0369A1] hover:from-[#38BDF8] hover:to-[#0284C7] text-white rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 shadow-[0_0_12px_rgba(2,132,199,0.4)]"
+          >
+            <span>Launch 360TV</span>
+            <Zap className="w-3.5 h-3.5 text-[#FACC15] fill-[#FACC15]" />
+          </a>
+        </div>
       </div>
 
       {/* Grid of Match Streams */}
