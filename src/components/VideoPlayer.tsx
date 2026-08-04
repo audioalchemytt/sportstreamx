@@ -47,14 +47,17 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [showOverlay, setShowOverlay] = useState(true);
   const [showAudioMenu, setShowAudioMenu] = useState(false);
   const [cheerAnim, setCheerAnim] = useState(false);
-  const [showIframe, setShowIframe] = useState(false);
+  const [showIframe, setShowIframe] = useState(true);
   const [isGraphicStatsMode, setIsGraphicStatsMode] = useState(false);
 
   const currentStream = match.videoStreams[activeStreamIndex] || match.videoStreams[0];
 
   const getEmbedUrl = () => {
+    if (!showIframe) return null;
     if (currentStream?.iframeUrl) return currentStream.iframeUrl;
-    if (currentStream?.youtubeUrl) return 'https://www.youtube.com/embed/live_stream?channel=UC8o9T1MOn8dJ_N94pI4xG7w';
+    if (currentStream?.youtubeUrl && currentStream.youtubeUrl.includes('youtube.com')) {
+      return 'https://www.youtube.com/embed/live_stream?channel=UC8o9T1MOn8dJ_N94pI4xG7w';
+    }
     if (currentStream?.url && currentStream.url.includes('youtube.com')) {
       return 'https://www.youtube.com/embed/live_stream?channel=UC8o9T1MOn8dJ_N94pI4xG7w';
     }
@@ -224,25 +227,55 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             </div>
           </div>
         ) : activeEmbedUrl || (currentStream.iframeUrl && showIframe) ? (
-          <iframe
-            src={activeEmbedUrl || currentStream.iframeUrl}
-            title={currentStream.label}
-            className="w-full h-full border-0 z-10"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          <div className="relative w-full h-full">
+            <iframe
+              src={activeEmbedUrl || currentStream.iframeUrl}
+              title={currentStream.label}
+              className="w-full h-full border-0 z-10"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+
+            {/* If YouTube shows 'Video unavailable' notice overlay */}
+            <div className="absolute bottom-4 left-4 right-4 z-30 pointer-events-auto bg-[#0B0E14]/95 backdrop-blur-md px-3.5 py-2 rounded-xl border border-[#FACC15]/40 flex flex-wrap items-center justify-between gap-2 shadow-2xl">
+              <div className="flex items-center gap-2 text-xs text-[#CBD5E1]">
+                <span className="w-2 h-2 rounded-full bg-[#EF4444] animate-ping shrink-0" />
+                <span>If YouTube displays <strong className="text-white">"Video unavailable"</strong> or embedding is restricted:</span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => setShowIframe(false)}
+                  className="px-3 py-1 bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-black font-extrabold text-xs rounded-lg transition-all shadow-md cursor-pointer flex items-center gap-1"
+                >
+                  <span>🎬 Switch to HD Video Placeholder</span>
+                </button>
+                <button
+                  onClick={() => setIsGraphicStatsMode(true)}
+                  className="px-3 py-1 bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs rounded-lg transition-all shadow-md cursor-pointer flex items-center gap-1"
+                >
+                  <span>📊 Graphic Stats Mode</span>
+                </button>
+              </div>
+            </div>
+          </div>
         ) : (
-          <video
-            ref={videoRef}
-            src={currentStream.url}
-            poster={currentStream.thumbnail}
-            onTimeUpdate={handleTimeUpdate}
-            onLoadedMetadata={handleTimeUpdate}
-            loop
-            playsInline
-            className="w-full h-full object-cover cursor-pointer"
-            onClick={togglePlay}
-          />
+          <div className="relative w-full h-full">
+            <video
+              ref={videoRef}
+              src={currentStream.url}
+              poster={currentStream.thumbnail}
+              onTimeUpdate={handleTimeUpdate}
+              onLoadedMetadata={handleTimeUpdate}
+              loop
+              playsInline
+              className="w-full h-full object-cover cursor-pointer"
+              onClick={togglePlay}
+            />
+            {/* HD Video Placeholder Active Badge */}
+            <div className="absolute top-14 left-4 z-20 pointer-events-none bg-[#059669]/90 backdrop-blur-md px-2.5 py-1 rounded-md border border-[#34D399]/40 text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
+              <span>🎬 HD STADIUM VIDEO PLACEHOLDER ACTIVE</span>
+            </div>
+          </div>
         )}
 
         {/* Live Top Overlay Info Bar */}
@@ -369,6 +402,22 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             <span>📊 Live Graphic Stats Mode</span>
           </button>
 
+          <button
+            onClick={() => {
+              setIsGraphicStatsMode(false);
+              setShowIframe(!showIframe);
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer shrink-0 border ${
+              !showIframe && !isGraphicStatsMode
+                ? 'bg-[#059669] text-white border-[#34D399] shadow-[0_0_12px_rgba(5,150,105,0.4)]'
+                : 'bg-[#059669]/20 text-[#34D399] border-[#059669]/50 hover:bg-[#059669] hover:text-white'
+            }`}
+            title="Switch between YouTube iframe embed and HD Video Placeholder"
+          >
+            <Play className="w-3.5 h-3.5" />
+            <span>🎬 {showIframe ? 'Switch to HD Video Placeholder' : 'Switch to YouTube Embed'}</span>
+          </button>
+
           <span className="text-xs font-bold text-[#94A3B8] flex items-center gap-1 uppercase tracking-wider shrink-0 ml-1">
             <Camera className="w-3.5 h-3.5 text-[#FACC15]" />
             CAM:
@@ -410,6 +459,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               <Share2 className="w-3.5 h-3.5" />
             </a>
           )}
+
+          <a
+            href="https://www.pexels.com/video/aerial-night-view-of-cricket-match-in-india-32311041/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#059669] hover:bg-[#047857] text-white rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer shadow-[0_0_12px_rgba(5,150,105,0.4)]"
+          >
+            <span>🎬 Pexels Cricket Aerial Night View Video</span>
+            <Share2 className="w-3.5 h-3.5" />
+          </a>
 
           {currentStream.iframeUrl && currentStream.iframeUrl.includes('360tv') && (
             <a

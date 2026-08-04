@@ -331,8 +331,10 @@ export default function App() {
             </span>
             <span>• Ultimate Live Sports Match Center & IPL 2026 Dashboard</span>
           </div>
-          <div>
-            API Key Integrated: <code className="text-[#FACC15] font-mono">e94a...0694</code>
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <span>© 2026 <strong className="text-white font-semibold">audioalchemytt</strong>. All rights reserved.</span>
+            <span className="hidden sm:inline text-[#334155]">•</span>
+            <span>API Key: <code className="text-[#FACC15] font-mono">e94a...0694</code></span>
           </div>
         </div>
       </footer>
