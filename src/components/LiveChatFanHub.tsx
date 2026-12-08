@@ -17,8 +17,8 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
   const { user, userStats, earnedBadges, signInWithGoogle, notifyChatMessageSent } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>(MOCK_INITIAL_CHAT);
   const [inputText, setInputText] = useState('');
-  const [selectedTeam, setSelectedTeam] = useState<'CSK' | 'MI'>('CSK');
-  const [pollVotes, setPollVotes] = useState({ CSK: 74, MI: 26 });
+  const [selectedTeam, setSelectedTeam] = useState<'TKR' | 'GAW' | 'BR'>('TKR');
+  const [pollVotes, setPollVotes] = useState({ TKR: 68, GAW: 32 });
   const [hasVoted, setHasVoted] = useState(false);
 
   const handleSend = (e: React.FormEvent) => {
@@ -47,7 +47,7 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
     }
   };
 
-  const handleVote = (team: 'CSK' | 'MI') => {
+  const handleVote = (team: 'TKR' | 'GAW') => {
     if (hasVoted) return;
     setPollVotes((prev) => ({
       ...prev,
@@ -78,20 +78,28 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
         {/* Team pledge toggle */}
         <div className="flex items-center gap-1 bg-[#0B0E14] p-1 rounded-lg border border-[#222D40] text-[10px] font-bold">
           <button
-            onClick={() => setSelectedTeam('CSK')}
+            onClick={() => setSelectedTeam('TKR')}
             className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
-              selectedTeam === 'CSK' ? 'bg-[#FACC15] text-black' : 'text-[#94A3B8]'
+              selectedTeam === 'TKR' ? 'bg-[#DC2626] text-white' : 'text-[#94A3B8]'
             }`}
           >
-            CSK 💛
+            TKR ❤️
           </button>
           <button
-            onClick={() => setSelectedTeam('MI')}
+            onClick={() => setSelectedTeam('GAW')}
             className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
-              selectedTeam === 'MI' ? 'bg-[#2563EB] text-white' : 'text-[#94A3B8]'
+              selectedTeam === 'GAW' ? 'bg-[#16A34A] text-white' : 'text-[#94A3B8]'
             }`}
           >
-            MI 💙
+            GAW 💚
+          </button>
+          <button
+            onClick={() => setSelectedTeam('BR')}
+            className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
+              selectedTeam === 'BR' ? 'bg-[#2563EB] text-white' : 'text-[#94A3B8]'
+            }`}
+          >
+            BR 💙
           </button>
         </div>
       </div>
@@ -99,31 +107,31 @@ export const LiveChatFanHub: React.FC<LiveChatFanHubProps> = () => {
       {/* Live Fan Poll Card */}
       <div className="bg-[#0B0E14] border border-[#1E2738] rounded-xl p-3 mb-3">
         <div className="flex items-center justify-between text-xs font-bold mb-2">
-          <span className="text-[#FACC15] uppercase">FAN POLL: WHO WILL WIN MATCH 28?</span>
-          <span className="text-[10px] text-[#94A3B8]">{pollVotes.CSK + pollVotes.MI} votes</span>
+          <span className="text-[#FACC15] uppercase">CPL FAN POLL: WHO WINS AT QUEEN'S PARK OVAL?</span>
+          <span className="text-[10px] text-[#94A3B8]">{pollVotes.TKR + pollVotes.GAW} votes</span>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <button
-            onClick={() => handleVote('CSK')}
+            onClick={() => handleVote('TKR')}
             disabled={hasVoted}
             className={`p-2 rounded-lg border text-left text-xs font-extrabold flex items-center justify-between transition-all cursor-pointer ${
-              hasVoted ? 'bg-[#182133] border-[#EAB308] text-[#FACC15]' : 'bg-[#121722] border-[#222D40] hover:border-[#EAB308]'
+              hasVoted ? 'bg-[#182133] border-[#DC2626] text-[#EF4444]' : 'bg-[#121722] border-[#222D40] hover:border-[#DC2626]'
             }`}
           >
-            <span>CSK 💛</span>
-            <span>{Math.round((pollVotes.CSK / (pollVotes.CSK + pollVotes.MI)) * 100)}%</span>
+            <span>TKR ❤️</span>
+            <span>{Math.round((pollVotes.TKR / (pollVotes.TKR + pollVotes.GAW)) * 100)}%</span>
           </button>
 
           <button
-            onClick={() => handleVote('MI')}
+            onClick={() => handleVote('GAW')}
             disabled={hasVoted}
             className={`p-2 rounded-lg border text-left text-xs font-extrabold flex items-center justify-between transition-all cursor-pointer ${
-              hasVoted ? 'bg-[#182133] border-[#2563EB] text-[#38BDF8]' : 'bg-[#121722] border-[#222D40] hover:border-[#2563EB]'
+              hasVoted ? 'bg-[#182133] border-[#16A34A] text-[#4ADE80]' : 'bg-[#121722] border-[#222D40] hover:border-[#16A34A]'
             }`}
           >
-            <span>MI 💙</span>
-            <span>{Math.round((pollVotes.MI / (pollVotes.CSK + pollVotes.MI)) * 100)}%</span>
+            <span>GAW 💚</span>
+            <span>{Math.round((pollVotes.GAW / (pollVotes.TKR + pollVotes.GAW)) * 100)}%</span>
           </button>
         </div>
       </div>

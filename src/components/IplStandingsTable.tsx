@@ -24,16 +24,16 @@ export const IplStandingsTable: React.FC<IplStandingsTableProps> = ({ standings 
           <Trophy className={`w-5 h-5 ${isLight ? 'text-blue-600' : 'text-[#FACC15]'}`} />
           <div>
             <h3 className={`font-extrabold text-sm uppercase tracking-wide ${isLight ? 'text-slate-900' : 'text-white'}`}>
-              IPL 2026 OFFICIAL POINTS TABLE
+              HERO CPL T20 2026 OFFICIAL POINTS TABLE
             </h3>
-            <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-[#94A3B8]'}`}>Top 4 Teams qualify for Playoffs</p>
+            <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-[#94A3B8]'}`}>Top 4 CPL Franchises qualify for CPL Playoffs in Trinidad & Guyana</p>
           </div>
         </div>
 
         <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${
           isLight ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-[#10B981] bg-[#10B981]/10 border-[#10B981]/30'
         }`}>
-          SEASON 19
+          CPL 2026
         </span>
       </div>
 

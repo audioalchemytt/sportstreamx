@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { SportType, MatchDetails, StandingItem } from './types';
-import { MOCK_IPL_MATCH, MOCK_FOOTBALL_MATCH, MOCK_TRINIDAD_360TV_MATCH, MOCK_IPL_STANDINGS, ALL_LIVE_MATCHES } from './data/mockData';
+import { MOCK_CPL_YOUTUBE_MATCH, MOCK_TRINIDAD_360TV_MATCH, MOCK_CPL_STANDINGS, ALL_LIVE_MATCHES } from './data/mockData';
 import { Navbar } from './components/Navbar';
 import { LiveTickerBar } from './components/LiveTickerBar';
 import { VideoPlayer } from './components/VideoPlayer';
@@ -30,8 +30,8 @@ export default function App() {
   const isLight = theme === 'light';
 
   const [activeSport, setActiveSport] = useState<SportType>('cricket');
-  const [currentMatch, setCurrentMatch] = useState<MatchDetails>(MOCK_IPL_MATCH);
-  const [standings, setStandings] = useState<StandingItem[]>(MOCK_IPL_STANDINGS);
+  const [currentMatch, setCurrentMatch] = useState<MatchDetails>(MOCK_CPL_YOUTUBE_MATCH);
+  const [standings, setStandings] = useState<StandingItem[]>(MOCK_CPL_STANDINGS);
   const [searchQuery, setSearchQuery] = useState('');
   const [cheerCount, setCheerCount] = useState(128450);
   const [activeStreamIndex, setActiveStreamIndex] = useState(0);
@@ -63,11 +63,8 @@ export default function App() {
     if (found) {
       setCurrentMatch(found);
       setActiveSport(found.sport);
-    } else if (matchId === 'el-clasico-2026' || matchId === 'football') {
-      setCurrentMatch(MOCK_FOOTBALL_MATCH);
-      setActiveSport('football');
     } else {
-      setCurrentMatch(MOCK_IPL_MATCH);
+      setCurrentMatch(MOCK_CPL_YOUTUBE_MATCH);
       setActiveSport('cricket');
     }
     setActiveStreamIndex(0);
@@ -78,11 +75,8 @@ export default function App() {
     if (sport === 'trinidad_360tv') {
       const trinidadMatch = ALL_LIVE_MATCHES.find((m) => m.sport === 'trinidad_360tv') || MOCK_TRINIDAD_360TV_MATCH;
       setCurrentMatch(trinidadMatch);
-    } else if (sport === 'football' || sport === 'livesoccertv') {
-      const fbMatch = ALL_LIVE_MATCHES.find((m) => m.sport === 'football') || MOCK_FOOTBALL_MATCH;
-      setCurrentMatch(fbMatch);
-    } else if (sport === 'cricket') {
-      const cricMatch = ALL_LIVE_MATCHES.find((m) => m.sport === 'cricket') || MOCK_IPL_MATCH;
+    } else {
+      const cricMatch = ALL_LIVE_MATCHES.find((m) => m.sport === 'cricket') || MOCK_CPL_YOUTUBE_MATCH;
       setCurrentMatch(cricMatch);
     }
     setActiveStreamIndex(0);
@@ -158,9 +152,7 @@ export default function App() {
                 <span className={`font-black text-sm uppercase tracking-wide ${isLight ? 'text-slate-900' : 'text-white'}`}>
                   {currentMatch.sport === 'trinidad_360tv'
                     ? '📺 360TV TRINIDAD STREAM NETWORK'
-                    : currentMatch.sport === 'cricket'
-                    ? '🏏 TATA IPL 2026'
-                    : '⚽ EUROPEAN FOOTBALL HUB'}
+                    : '🏏 HERO CPL T20 2026'}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-black uppercase">
                   {currentMatch.tournament}
@@ -329,7 +321,7 @@ export default function App() {
             <span className="font-extrabold text-white uppercase italic">
               SPORT<span className="text-[#FACC15]">STREAM</span> X
             </span>
-            <span>• Ultimate Live Sports Match Center & IPL 2026 Dashboard</span>
+            <span>• HERO CPL T20 Match Center & Caribbean Stats Hub</span>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <span>© 2026 <strong className="text-white font-semibold">audioalchemytt</strong>. All rights reserved.</span>

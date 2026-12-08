@@ -25,7 +25,7 @@ export const HighlightsVault: React.FC = () => {
             <h3 className={`font-extrabold text-sm uppercase tracking-wide ${isLight ? 'text-slate-900' : 'text-white'}`}>
               MATCH HIGHLIGHTS & REPLAY VAULT
             </h3>
-            <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-[#94A3B8]'}`}>Key moments, mega sixes, and goal replays</p>
+            <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-[#94A3B8]'}`}>CPL mega sixes, hat-tricks, and match-winning moments</p>
           </div>
         </div>
 

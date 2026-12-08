@@ -59,13 +59,8 @@ export const LiveSoccerTvGuide: React.FC<LiveSoccerTvGuideProps> = ({ onSelectMa
 
   // League filters
   const leagueFilters = [
-    { code: 'ALL', label: 'All Competitions' },
-    { code: 'EPL', label: 'Premier League' },
-    { code: 'UCL', label: 'Champions League' },
-    { code: 'LALIGA', label: 'La Liga' },
-    { code: 'SERIEA', label: 'Serie A' },
-    { code: 'MLS', label: 'MLS' },
-    { code: 'BUNDESLIGA', label: 'Bundesliga' },
+    { code: 'ALL', label: 'All CPL Legs' },
+    { code: 'CPL', label: 'Hero CPL T20' },
   ];
 
   // Filtered matches logic
@@ -123,16 +118,16 @@ export const LiveSoccerTvGuide: React.FC<LiveSoccerTvGuideProps> = ({ onSelectMa
             <div>
               <div className="flex items-center gap-2">
                 <h1 className={`text-xl sm:text-2xl font-black italic tracking-tight uppercase ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                  LIVESOCCER<span className={isLight ? 'text-blue-600' : 'text-[#10B981]'}>TV</span>.COM
+                  LIVECPL<span className={isLight ? 'text-blue-600' : 'text-[#10B981]'}>TV</span>.COM
                 </h1>
                 <span className={`px-2 py-0.5 rounded-full font-mono font-black text-[10px] tracking-wider uppercase border ${
                   isLight ? 'bg-blue-50 border-blue-200 text-blue-700' : 'bg-[#10B981]/20 border-[#10B981]/40 text-[#10B981]'
                 }`}>
-                  OFFICIAL TV GUIDE
+                  CPL BROADCAST GUIDE
                 </span>
               </div>
               <p className={`text-xs ${isLight ? 'text-slate-600' : 'text-[#94A3B8]'}`}>
-                Global Live Football TV Schedules, Streaming Broadcast Rights & Channel Directory
+                Official Caribbean Premier League (CPL T20) Live TV Schedules, Streaming Channels & Broadcast Rights Directory
               </p>
             </div>
           </div>

@@ -34,15 +34,15 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-base font-extrabold text-white tracking-wide uppercase italic">
-                SPORTSTREAM <span className="text-[#FACC15]">X HUB</span>
+                CPL T20 <span className="text-[#FACC15]">STREAM HUB</span>
               </h2>
               <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
                 <Radio className="w-2.5 h-2.5" />
-                {filteredMatches.length} LIVE STREAMS
+                {filteredMatches.length} CPL STREAMS LIVE
               </span>
             </div>
             <p className="text-xs text-[#94A3B8] mt-0.5">
-              Select any live Cricket, Football or 360TV Trinidad stream with 4K HDR quality
+              Select official CPL T20 YouTube (@officialcplt20), 360TV Trinidad, or Caribbean stadium feeds
             </p>
           </div>
         </div>
@@ -57,20 +57,7 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
                 : 'text-[#94A3B8] hover:text-white'
             }`}
           >
-            🌐 All Streams ({matches.length})
-          </button>
-          <button
-            onClick={() => setFilterSport('trinidad_360tv')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-              filterSport === 'trinidad_360tv'
-                ? 'bg-[#EAB308] text-black shadow'
-                : 'text-[#94A3B8] hover:text-white'
-            }`}
-          >
-            <span>📺 360TV Trinidad</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded bg-black/20 font-bold">
-              {matches.filter((m) => m.sport === 'trinidad_360tv').length}
-            </span>
+            🌐 All CPL Streams ({matches.length})
           </button>
           <button
             onClick={() => setFilterSport('cricket')}
@@ -80,22 +67,22 @@ export const StreamHubSelector: React.FC<StreamHubSelectorProps> = ({
                 : 'text-[#94A3B8] hover:text-white'
             }`}
           >
-            <span>🏏 Cricket</span>
+            <span>🔴 CPL YouTube Feeds</span>
             <span className="text-[10px] px-1.5 py-0.2 rounded bg-black/20">
               {matches.filter((m) => m.sport === 'cricket').length}
             </span>
           </button>
           <button
-            onClick={() => setFilterSport('football')}
+            onClick={() => setFilterSport('trinidad_360tv')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-              filterSport === 'football'
+              filterSport === 'trinidad_360tv'
                 ? 'bg-[#EAB308] text-black shadow'
                 : 'text-[#94A3B8] hover:text-white'
             }`}
           >
-            <span>⚽ Football</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded bg-black/20">
-              {matches.filter((m) => m.sport === 'football').length}
+            <span>📺 360TV Trinidad CPL</span>
+            <span className="text-[10px] px-1.5 py-0.2 rounded bg-black/20 font-bold">
+              {matches.filter((m) => m.sport === 'trinidad_360tv').length}
             </span>
           </button>
         </div>

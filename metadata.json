@@ -1,6 +1,6 @@
 {
   "name": "SportStreamX",
-  "description": "Live sports streaming, match center and IPL 2025 dashboard with real-time stats, commentary, video multi-cam streams, and win probabilities.",
+  "description": "Live CPL T20 cricket stream center featuring official YouTube live embeds (@officialcplt20), 360TV Trinidad streams, pitch stats, ball-by-ball commentary, and standings.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
